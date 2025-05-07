@@ -109,7 +109,7 @@ class ProjectSubmeshToNextSubdivision:
         self, len_origin_vertex_indices,
         origin_vertex_indices, origin_vertices
     ):
-        is_debug = True
+        is_debug = False
         
         origin_vertex_index_0 = origin_vertex_indices[0]
         
