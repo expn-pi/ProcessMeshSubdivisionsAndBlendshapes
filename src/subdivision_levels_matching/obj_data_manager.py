@@ -1,3 +1,5 @@
+import struct
+
 class ObjDataManager:
     
     def __init__(self):
@@ -14,12 +16,24 @@ class ObjDataManager:
     
     def load_file(self, path):
 
-        with open(path, 'r') as file:
+        file = open(path, 'r')
             
-            for line in file:
-                
-                self._read_line(line)
+        for line in file:
+            
+            self._read_line(line)
+            
+        file.close()
     
+    def load_binary(self, path):
+        
+        file = open(path, 'rb')
+        
+        self._load_vertices_binary(file)
+        
+        self._load_poligon_binary(file)
+        
+        file.close()
+
     def save(self, path):
         
         file = open(path, 'w')
@@ -32,6 +46,16 @@ class ObjDataManager:
         
         file.close()
  
+    def save_binary(self, path):
+        
+        file  = open(path, "wb")
+        
+        self._save_binary_vertices(file)
+        
+        self._save_binary_poligons(file)
+        
+        file.close()
+
     def set_external_data(self, vertices, poligons):
         
         self._vertices = vertices
@@ -261,6 +285,44 @@ class ObjDataManager:
         
         return indices
     
+    def _load_vertices_binary(self, file):
+        
+        self._vertices = []
+        
+        self._len_vertices = self._read_file_number('i', file)
+        
+        for i in range(self._len_vertices):
+            
+            vertex = []
+            
+            for j in range(3):
+                
+                coordinate = self._read_file_number('f', file)
+                
+                vertex.append(coordinate)
+            
+            self._vertices.append(vertex)
+    
+    def _load_poligon_binary(self, file):
+        
+        self._poligons = []
+        
+        self._len_poligons =  self._read_file_number('i', file)
+        
+        for i in range(self._len_poligons):
+            
+            len_poligon = self._read_file_number('i', file)
+            
+            poligon =[]
+            
+            for i in range(len_poligon):
+                
+                vertex_index = self._read_file_number('i', file)
+                
+                poligon.append(vertex_index)
+            
+            self._poligons.append(poligon)
+        
     #    save a file
     
     def _save_vertices(self, file):
@@ -301,6 +363,47 @@ class ObjDataManager:
             
             file.write(line)
     
+    def _save_binary_vertices(self, file):
+        
+        sp_len_vertices = struct.pack('i', self._len_vertices)
+        
+        file.write(sp_len_vertices)
+
+        for i in range(self._len_vertices):
+            
+            vertex = self._vertices[i]
+            
+            for j in range(3):
+                
+                coordinate = vertex[j]
+                
+                sp_coordinate = struct.pack('f', coordinate)
+                
+                file.write(sp_coordinate)
+            
+    def _save_binary_poligons(self, file):
+        
+        sp_len_poligons = struct.pack('i', self._len_poligons)
+        
+        file.write(sp_len_poligons)
+        
+        for i in range(self._len_poligons):
+            
+            poligon = self._poligons[i]
+            
+            len_poligon = len(poligon)
+            
+            sp_len_poligon = struct.pack('i', len_poligon)
+            
+            file.write(sp_len_poligon)
+            
+            for j in range(len_poligon):
+        
+                vertex_index = poligon[j]
+                
+                sp_vertex_index = struct.pack('i', vertex_index)
+                
+                file.write(sp_vertex_index)
     # index the data
     
     def _init_poligons_by_vertices(self):
@@ -394,6 +497,16 @@ class ObjDataManager:
             str_poligon += sIndex + "\t"
         
         return str_poligon
+    
+    # auxiliare
+    
+    def _read_file_number(self, number_type, file):
+        
+        sp_number = file.read(4)
+        
+        packed_number = struct.unpack(number_type, sp_number)
+        
+        return packed_number[0]
     
     
             
