@@ -11,7 +11,7 @@ print("subdivision_folder:\t" + project_root);
 
 project = \
     ProjectSubdivisionLevelsAndBlendshapes(
-        project_root # , blend_shapes_folder="Coverall"
+        project_root, blend_shapes_folder="Coverall"
     )
 
 blenshapes_path = []
@@ -19,9 +19,9 @@ blenshapes_path = []
 
 project.\
     set_origin_subdivisions_files(
-        "ToWeld_SD_01", "ToWeld_SD_03"
+        "Coverall_SD_01", "Coverall_SD_06"
     )
 
 
 project.\
-    run("Welded_SD_01", "Welded_SD_03", is_to_weld=True)
+    run("Switch_SD_1", "Switch_SD_6", is_to_weld=True)
