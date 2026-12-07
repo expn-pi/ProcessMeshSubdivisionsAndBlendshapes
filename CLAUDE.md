@@ -5,7 +5,7 @@ Starting point for Claude to work on this project. The details are in `Docs/`.
 ## The project
 
 - Python tools for OBJ meshes exported from ZBrush. The main one generates the highest subdivision level of a mesh derived from another, with the detail sculpted on the original. It also brings the original's blend shapes to the derived mesh.
-- The project was born for the clothes of PANTHEON, a 3D avatar app published on Google Play. A garment is sculpted once, with its blend shapes, and the project carries that work over to pieces derived from it, such as only the pants of a coverall, without sculpting it all again.
+- The project was born for the clothes of PANTHEON, a 3D avatar app published on Google Play, but its use is not limited to clothes. A mesh is sculpted once, with its blend shapes, and the project carries that work over to meshes derived from it, such as only the pants of a coverall, without sculpting it all again.
 - For now, the derived mesh must be a subset of the original: every vertex and every face of its first level must exist, in the same position, on the first level of the original. Within that, the order of the vertices and faces and which faces remain may change, and seams may be welded.
 - The first levels of the two meshes are matched by the positions of the vertices. From there up, the project follows the order in which ZBrush numbers the vertices and the faces at each subdivision, with no need to search positions.
 - It works only with quads, and it writes only the vertices and the faces: UVs, normals and materials are left out.
