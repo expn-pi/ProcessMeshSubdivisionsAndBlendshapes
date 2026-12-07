@@ -1,2 +1,10 @@
 .spyproject
 __pycache__
+files/*
+!files/Quad_*.obj
+!files/Cube_*.obj
+!files/HalfCube_*.obj
+!files/Hammer_*.obj
+!files/HammerShaft_*.obj
+!files/ToWeld_*.obj
+!files/Welded_*.obj
