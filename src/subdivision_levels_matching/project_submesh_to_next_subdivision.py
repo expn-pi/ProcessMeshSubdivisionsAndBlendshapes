@@ -1,4 +1,4 @@
-from src.subdivision_levels_matching.obj_data_manager import ObjDataManager
+from subdivision_levels_matching.obj_data_manager import ObjDataManager
 
 class ProjectSubmeshToNextSubdivision:
     
