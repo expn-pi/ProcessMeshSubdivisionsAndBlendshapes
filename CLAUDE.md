@@ -90,6 +90,7 @@ Starting point for Claude to work on this project. The details are in `Docs/`.
   - When an `if` returns and the other outcome is also a return, that return goes in an `else`, not after the `if`.
   - Object constructions, calls and members of other objects go into named temporaries before being used in another expression: an argument, an index or a concatenation. Simple literals, `self.` members, and module or class names may go directly.
 - Strings are joined with `+`; no f-strings.
+- File paths are built with `/`, which Windows also accepts, so that the project runs on any system. `os.path.join` was rejected: it would make the code confusing, with no gain to make up for it.
 - Few comments. Section comments group the methods by subject, with spaces after the `#` marking the level.
 - A method that prints debug messages starts with a local `is_debug = False`, and its `print` calls go inside `if is_debug:`, so that the messages of each method can be turned on alone.
 - Follow this style in every detail when suggesting code; when in doubt, mirror the existing files.
@@ -114,7 +115,7 @@ obj_destiny_last_level = \
 
 ## Author's environment
 
-- Windows and PyCharm, with Python 3.14 in an Anaconda environment, kept reasonably up to date, like that of PANTHEONServer, the author's other Python project. The project was made in Spyder, with Python 3.10, and the migration is pending.
+- Windows and PyCharm, with Python 3.14 in the `process_mesh_subdivisions_and_blendshapes` environment, from Miniconda, used directly as PyCharm's interpreter. It is kept reasonably up to date, like that of PANTHEONServer, the author's other Python project.
 - Packages are installed with conda, from the Anaconda Prompt, into the project's environment; the author avoids pip. When the dependencies change, Claude gives the conda command, after checking that the channel has the package for the project's Python.
 - Git through TortoiseGit, on `main`. Claude's work arrives as pull requests.
 - The meshes come from ZBrush and 3ds Max, in meters.
