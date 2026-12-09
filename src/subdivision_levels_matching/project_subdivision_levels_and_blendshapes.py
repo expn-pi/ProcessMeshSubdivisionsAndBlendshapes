@@ -21,7 +21,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
     
     def __init__(self, project_root, blend_shapes_folder=None):
         
-        self._files_path = project_root + "\\files\\"
+        self._files_path = project_root + "/files/"
         
         self._blend_shapes_folder = None
         
@@ -30,7 +30,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         if is_not_none:
             
             self._blend_shapes_folder = \
-                self._files_path + blend_shapes_folder + "\\"
+                self._files_path + blend_shapes_folder + "/"
         
         self._extension = ".obj"
         
@@ -297,9 +297,9 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         if is_folder_exists:
             
-            origin_path = self._blend_shapes_folder + "Origin\\"
+            origin_path = self._blend_shapes_folder + "Origin/"
             
-            destiny_path = self._blend_shapes_folder + "Destiny\\"
+            destiny_path = self._blend_shapes_folder + "Destiny/"
             
             if is_debug:
                 

@@ -4,9 +4,6 @@ import glob
 
 import os
 
-import sys
-sys.path.append("..")
-
 from subdivision_levels_matching.obj_data_manager import ObjDataManager
 
 class OBJFilesCompactor:

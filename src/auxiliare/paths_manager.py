@@ -10,7 +10,7 @@ class PathsManager:
         
         self._project_root = os.path.dirname(self._src_folder)
         
-        self._files_path = self._project_root + "\\files\\"
+        self._files_path = self._project_root + "/files/"
         
         self._obj_extension = ".obj"
         
@@ -35,4 +35,4 @@ class PathsManager:
     
     def get_files_folder_path(self, folder):
         
-        return self._files_path + "\\" + folder + "\\"
+        return self._files_path + "/" + folder + "/"

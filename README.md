@@ -4,7 +4,7 @@ Python tools for ZBrush meshes with subdivision levels and blend shapes.
 
 A mesh sculpted in ZBrush, with its subdivision levels and blend shapes, can have a part of it removed without losing the blend shapes and the subdivision levels. The main tool brings the detail sculpted on the highest level, and the blend shapes, to the derived mesh, with no need to sculpt it all again. It was born for the clothes of PANTHEON, a 3D avatar app published on Google Play, but it is not limited to clothes.
 
-> **Status:** it works when the derived mesh is a subset of the original mesh. The UVs are lost, only quad meshes are accepted and, for now, the project runs only on Windows.
+> **Status:** it works when the derived mesh is a subset of the original mesh. The UVs are lost and only quad meshes are accepted.
 
 ## How it works
 
@@ -31,9 +31,9 @@ The meshes can be kept in CMF, a binary format of the project, about 3 times sma
 - [x] Derived meshes with fewer faces, vertices in another order and welded seams
 - [x] Converter between OBJ and CMF, for one file or a whole folder
 - [x] Script that converts meshes from inches to meters
+- [x] Runs on Windows and Linux
 - [ ] OBJ and CMF in the main process
 - [ ] UVs
-- [ ] Systems other than Windows
 
 ## Built with
 
@@ -42,13 +42,13 @@ The meshes can be kept in CMF, a binary format of the project, about 3 times sma
 
 ## Running
 
-Requirements: Windows and Python 3 with SciPy.
+Requirements: Python 3 with SciPy.
 
 1. Clone the repository.
 2. Create the `files/` folder at the project root and put in it, as OBJ files, the original mesh at the first and at the highest subdivision levels, and the derived mesh at the first level.
 3. For the blend shapes, put their OBJ files in `files/<folder>/Origin` and create the `files/<folder>/Destiny` folder, which receives the results.
 4. In `src/projectFilesRoot.py`, set the file names, without the extension, and the name of the blend shapes folder.
-5. Run `src/projectFilesRoot.py` with both the project root and the `src` folder on the Python path (see `Docs/Pending.md`, item 9).
+5. Run `src/projectFilesRoot.py`.
 
 To convert between OBJ and CMF, set and run `src/compact_files.py` the same way.
 
