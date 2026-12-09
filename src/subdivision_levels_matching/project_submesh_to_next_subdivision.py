@@ -9,9 +9,9 @@ class ProjectSubmeshToNextSubdivision:
         self._destiny_poligons = \
             destiny_indices.get_all_next_level_poligons()
 
-        
-    def get_projected_origin_data(self, origin_obj_data):
-        
+    def get_projected_origin_data(
+        self, origin_obj_data
+    ):
         destiny_vertices = \
             self._get_destiny_vertices(origin_obj_data)
  
@@ -39,8 +39,8 @@ class ProjectSubmeshToNextSubdivision:
             str_len_vertices_map = str(len_vertices_map)
             
             message =\
-                "ProjectSubmeshToNextSubdivision:\t_get_destiny_vertices:\t" +\
-                    str_len_vertices_map
+                "ProjectSubmeshToNextSubdivision:\t" +\
+                "_get_destiny_vertices:\t" + str_len_vertices_map
                 
             print(message)
 
@@ -64,7 +64,8 @@ class ProjectSubmeshToNextSubdivision:
             
             vertex = None
             
-            len_origin_vertex_indices = len(origin_vertex_indices)
+            len_origin_vertex_indices =\
+                len(origin_vertex_indices)
             
             is_one = len_origin_vertex_indices == 1
             
@@ -89,7 +90,8 @@ class ProjectSubmeshToNextSubdivision:
                 
                 if is_debug:
 
-                    str_vertex_sum = self._get_debug_vertex(vertex_sum)
+                    str_vertex_sum =\
+                        self._get_debug_vertex(vertex_sum)
                     
                     str_vertex = self._get_debug_vertex(vertex)
                     
@@ -110,14 +112,13 @@ class ProjectSubmeshToNextSubdivision:
         origin_vertex_indices, origin_vertices
     ):
         is_debug = False
-        
-        origin_vertex_index_0 = origin_vertex_indices[0]
-        
-        vertex_sum = origin_vertices[origin_vertex_index_0]
+
+        vertex_sum = [0.0, 0.0, 0.0]
         
         if is_debug:
             
-            str_len_origin_vertex_indices = str(len_origin_vertex_indices)
+            str_len_origin_vertex_indices =\
+                str(len_origin_vertex_indices)
             
             str_vertex_sum = self._get_debug_vertex(vertex_sum)
             
@@ -129,7 +130,7 @@ class ProjectSubmeshToNextSubdivision:
                 
             print(message)
             
-        for i in range(1, len_origin_vertex_indices):
+        for i in range(len_origin_vertex_indices):
                 
             origin_vertex_index = origin_vertex_indices[i]
             
@@ -149,7 +150,8 @@ class ProjectSubmeshToNextSubdivision:
 
                 str_i = str(i)
                 
-                str_vertex_sum = self._get_debug_vertex(vertex_sum)
+                str_vertex_sum =\
+                    self._get_debug_vertex(vertex_sum)
                 
                 message = \
                     "_get_vertices_sum:\t" + str_i + "\t" + \
@@ -159,7 +161,9 @@ class ProjectSubmeshToNextSubdivision:
         
         return vertex_sum
     
-    def _divide_vertex_sum(self, len_origin_vertex_indices, vertex_sum):
+    def _divide_vertex_sum(
+        self, len_origin_vertex_indices, vertex_sum
+    ):
         
         average_vertex = []
         
@@ -167,7 +171,8 @@ class ProjectSubmeshToNextSubdivision:
             
             coordinate_sum = vertex_sum[i]
             
-            coordinate = coordinate_sum / len_origin_vertex_indices
+            coordinate =\
+                coordinate_sum / len_origin_vertex_indices
             
             average_vertex.append(coordinate)    
             

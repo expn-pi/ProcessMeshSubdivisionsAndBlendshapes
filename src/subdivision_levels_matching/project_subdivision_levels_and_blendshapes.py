@@ -1,15 +1,20 @@
-from match_3d_data.match_obj_data import MatchObjData
+from match_3d_data.match_obj_data\
+    import MatchObjData
 
-from subdivision_levels_matching.obj_data_manager import ObjDataManager
+from subdivision_levels_matching.obj_data_manager\
+    import ObjDataManager
 
-from subdivision_levels_matching.next_subdivision_level_indices_generator\
-    import NextSubdivisionLevelIndicesGenerator
+from subdivision_levels_matching.\
+    next_subdivision_level_indices_generator\
+        import NextSubdivisionLevelIndicesGenerator
     
-from subdivision_levels_matching.project_submesh_to_next_subdivision\
-    import ProjectSubmeshToNextSubdivision
+from subdivision_levels_matching.\
+    project_submesh_to_next_subdivision\
+        import ProjectSubmeshToNextSubdivision
     
-from subdivision_levels_matching.subdivision_level_vertices_map_extractor\
-    import SubdivisionLevelVerticesMapExtractor
+from subdivision_levels_matching.\
+    subdivision_level_vertices_map_extractor\
+        import SubdivisionLevelVerticesMapExtractor
 
 import math
     
@@ -50,20 +55,24 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         self._origin_next_indices = None
         self._destiny_next_indices = None
     
-    def set_origin_subdivisions_files(self, file_name_0, file_name_1):
-
+    def set_origin_subdivisions_files(
+        self, file_name_0, file_name_1
+    ):
         obj_0 = self._load_obj(file_name_0)
         
         obj_1 = self._load_obj(file_name_1)
         
-        (obj_first_level, obj_last_level) = self._get_sorted_obj(obj_0, obj_1)
+        (obj_first_level, obj_last_level) =\
+            self._get_sorted_obj(obj_0, obj_1)
             
         len_first_level = obj_first_level.get_len_poligons()
         
         len_last_level = obj_last_level.get_len_poligons()
         
         self._levels = \
-            self._get_subdivision_levels(len_first_level, len_last_level)
+            self._get_subdivision_levels(
+                len_first_level, len_last_level
+            )
             
         is_valid = self._levels is not None
         
@@ -79,15 +88,20 @@ class ProjectSubdivisionLevelsAndBlendshapes:
             
             print(message)
 
-    def run(self, input_file_name, output_file_name, is_to_weld=False):
-        
+    def run(
+        self, input_file_name, output_file_name, is_to_weld=False
+    ):
         is_levels_valid = self._levels is not None
         
         if is_levels_valid:
             
-            obj_destiny_first_level = self._load_obj(input_file_name)
+            obj_destiny_first_level =\
+                self._load_obj(input_file_name)
             
-            project = self._run(obj_destiny_first_level, is_to_weld=is_to_weld)
+            project =\
+                self._run(
+                    obj_destiny_first_level, is_to_weld=is_to_weld
+                )
 
             obj_destiny_last_level = \
                 project.\
@@ -105,7 +119,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         else:
             
-            message = "You need assign valids subdivisions files First!"
+            message =\
+                "You need assign valids subdivisions files First!"
             
             print(message)
     
@@ -129,8 +144,9 @@ class ProjectSubdivisionLevelsAndBlendshapes:
             
             return (obj_1, obj_0)
     
-    def _get_subdivision_levels(self, len_first_level, len_last_level):
-        
+    def _get_subdivision_levels(
+        self, len_first_level, len_last_level
+    ):
         is_debug = True
         
         proportion = len_last_level / len_first_level
@@ -180,7 +196,9 @@ class ProjectSubdivisionLevelsAndBlendshapes:
 
     #       run
     
-    def _run(self, obj_destiny_first_level, is_to_weld=False):
+    def _run(
+        self, obj_destiny_first_level, is_to_weld=False
+    ):
         
         is_debug = True
 
@@ -192,7 +210,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         self._match_obj_data.\
             map_data(
-                self._obj_origin_actual_level, self._obj_destiny_actual_level
+                self._obj_origin_actual_level,
+                self._obj_destiny_actual_level
             )
         
         last_leve_index = self._levels -1
@@ -230,7 +249,6 @@ class ProjectSubdivisionLevelsAndBlendshapes:
     def _process_next_level(
         self, is_not_last_level
     ):
-        
         # get the next level poligons and vertices indices
         
         #   do it for origin file
@@ -249,7 +267,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         verticesMapExtractor =\
             SubdivisionLevelVerticesMapExtractor(
-                self._origin_next_indices, self._destiny_next_indices, 
+                self._origin_next_indices,
+                self._destiny_next_indices,
                 self._match_obj_data
             )
         
@@ -261,7 +280,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
 
         if is_not_last_level:
             
-            #   get fake obj data manager, to be used in next iteration
+            #   get fake obj data manager,
+            #       to be used in next iteration
             
             self._obj_origin_actual_level =\
                 self._origin_next_indices.get_next_level_data()
@@ -275,8 +295,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
             
             self._match_obj_data.\
                 map_by_last_level_data(
-                    next_level_vertices_map,\
-                    self._obj_origin_actual_level, \
+                    next_level_vertices_map,
+                    self._obj_origin_actual_level,
                     self._obj_destiny_actual_level
                 )
         else:
@@ -293,7 +313,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         is_debug = True
         
-        is_folder_exists = os.path.exists(self._blend_shapes_folder)
+        is_folder_exists =\
+            os.path.exists(self._blend_shapes_folder)
         
         if is_folder_exists:
             
@@ -328,7 +349,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
                 obj_origin_data.load_file(origin_file_path)
                 
                 obj_destiny_data = \
-                    project.get_projected_origin_data(obj_origin_data)
+                    project.\
+                        get_projected_origin_data(obj_origin_data)
                 
                 destiny_file_path = destiny_path + file
                 

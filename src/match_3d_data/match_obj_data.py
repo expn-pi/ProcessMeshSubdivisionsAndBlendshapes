@@ -31,7 +31,6 @@ class MatchObjData:
     def map_data(
         self, origin_obj, destiny_obj
     ):
-        
         is_debug = False
         
         # map vertices
@@ -39,7 +38,8 @@ class MatchObjData:
         #   destiny to origin
 
         #remove this?
-        # (indices, distances) = self._map_vertices(origin_obj, destiny_obj)
+        # (indices, distances) =\
+        #   self._map_vertices(origin_obj, destiny_obj)
         
         #self._map_vertices_indices = indices
         
@@ -47,7 +47,9 @@ class MatchObjData:
         
         #self._len_destiny = len(self._map_vertices_indices)
         
-        self._map_vertices_and_duplicates(origin_obj, destiny_obj)
+        self._map_vertices_and_duplicates(
+            origin_obj, destiny_obj
+        )
 
         self._len_destiny = len(self._all_vertices_indices_map)
         
@@ -56,7 +58,8 @@ class MatchObjData:
             str_is_to_weld = str(self._is_to_weld)
             
             message = \
-                "MatchObjData:\tmap_data:\tis_to_weld:\t" + str_is_to_weld
+                "MatchObjData:\tmap_data:\tis_to_weld:\t" +\
+                str_is_to_weld
             
             print(message)
             
@@ -86,7 +89,9 @@ class MatchObjData:
                 
             print(message)
         
-        self._map_poligons(origin_last_level_data, destiny_last_level_data)
+        self._map_poligons(
+            origin_last_level_data, destiny_last_level_data
+        )
     
     def get_map_vertices_indices(self):
         
@@ -96,16 +101,18 @@ class MatchObjData:
         
         return self._len_mapped_poligons_indices;
     
-    def get_mapped_poligon_indices(self, poligon_index):
-        
+    def get_mapped_poligon_indices(
+        self, poligon_index
+    ):
         return self._mapped_poligons_indices[poligon_index]
     
     # mapping actual level
     
     #   mapping vertex
     
-    def _map_vertices_and_duplicates(self, obj_0, obj_1):
-        
+    def _map_vertices_and_duplicates(
+        self, obj_0, obj_1
+    ):
         is_debug = False
         
         # Prepare kd tree based in origin vertices basic data
@@ -131,9 +138,11 @@ class MatchObjData:
         
         # create the origin ObjPoligonsMatching
         
-        poligons_by_vertices = origin_obj.get_index_poligons_by_vertices()
+        poligons_by_vertices =\
+            origin_obj.get_index_poligons_by_vertices()
         
-        obj_poligons_maching = ObjPoligonsMatching(poligons_by_vertices);
+        obj_poligons_maching =\
+            ObjPoligonsMatching(poligons_by_vertices);
 
         # get the destiny poligons
         
@@ -167,10 +176,13 @@ class MatchObjData:
                 print(message)
             
             # get the mapped vertices poligon
-            #   witch is each possible vertices conversion, for a poligon
+            #   witch is each possible vertices conversion,
+            #   for a poligon
             
             mapped_vertices_poligon = \
-                self._get_mapped_destiny_poligon_vertices(destiny_poligon)
+                self._get_mapped_destiny_poligon_vertices(
+                    destiny_poligon
+                )
             
             # get a poligon index and the "poligon vertices"
             #   the first is a index of a origin poligon
@@ -193,18 +205,20 @@ class MatchObjData:
             if is_debug:
                 
                 str_origin_poligon_map = \
-                    self._get_str_poligon_map(mapped_poligon_indices)
+                    self._get_str_poligon_map(
+                        mapped_poligon_indices
+                    )
                 
                 message = \
-                    "\t\tpoligon origin:\t" + str_origin_poligon_map
+                    "\t\tpoligon origin:\t" +\
+                    str_origin_poligon_map
 
                 print(message)
             
-            self._mapped_poligons_indices.append(mapped_poligon_indices)
+            self._mapped_poligons_indices.\
+                append(mapped_poligon_indices)
             
             self._len_mapped_poligons_indices += 1
-            
-            
 
     def _get_str_poligon_map(self, poligon_map):
         
@@ -230,8 +244,9 @@ class MatchObjData:
             
         return str_poligon_map
         
-    def _get_mapped_destiny_poligon_vertices(self, destiny_poligon):
-        
+    def _get_mapped_destiny_poligon_vertices(
+        self, destiny_poligon
+    ):
         is_debug = False
         
         mapped_vertices_poligon = []
@@ -241,7 +256,8 @@ class MatchObjData:
         if is_debug:
 
             message = \
-                "\t\tMatchObjData:\t_get_mapped_destiny_poligon_vertices"
+                "\t\tMatchObjData:\t" +\
+                "_get_mapped_destiny_poligon_vertices"
             
             print(message)
         
@@ -255,20 +271,25 @@ class MatchObjData:
             mapped_origin_vertices = []
             
             origin_vertex_indices = \
-                self._all_vertices_indices_map[destiny_vertex_index]
+                self._all_vertices_indices_map[
+                    destiny_vertex_index
+                ]
             
-            len_origin_vertex_indices = len(origin_vertex_indices)
+            len_origin_vertex_indices =\
+                len(origin_vertex_indices)
             
             for j in range(len_origin_vertex_indices):
             
                 origin_vertex_index = origin_vertex_indices[j]
                 
-                mapped_origin_vertices.append(origin_vertex_index)
+                mapped_origin_vertices.\
+                    append(origin_vertex_index)
                 
                 if is_debug:
                     
                     self._debug_poligon_vertices_map(
-                        i, destiny_vertex_index, origin_vertex_index
+                        i, destiny_vertex_index,
+                        origin_vertex_index
                     )
                 
             mapped_vertices_poligon.append(mapped_origin_vertices)
