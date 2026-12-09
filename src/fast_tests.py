@@ -8,7 +8,7 @@ src_folder = os.path.dirname(__file__)
 
 project_root = os.path.dirname(src_folder)
 
-files_path = project_root + "\\files\\"
+files_path = project_root + "/files/"
 
 extension = ".obj"
 
