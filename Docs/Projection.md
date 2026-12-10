@@ -1,6 +1,6 @@
 # Projection
 
-The projection generates the highest subdivision level of a derived mesh from three meshes: the original at the first level, the original at the highest level and the derived mesh at the first level. With a blend shapes folder, it does the same for each blend shape of the original.
+The projection generates the highest subdivision level of a destination mesh from three meshes: the original at the first level, the original at the highest level and the destination mesh at the first level. With a blend shapes folder, it does the same for each blend shape of the original.
 
 ## ZBrush's subdivision order
 
@@ -14,20 +14,23 @@ The code reproduces this order exactly: the faces it generates are identical to 
 
 ## Matching the first level
 
-- Each vertex of the derived mesh looks for the vertices of the original within a distance of 0.0001 (0.1 mm, in meters).
-- Each face of the derived mesh is looked for among the faces of the original that have those vertices. Since the face may start at another corner, the matching keeps, for each corner of the derived face, the position of the matching corner in the face of the original. That correspondence also holds for the faces generated on the following levels, because each new face keeps its corners at the same positions.
+- Each vertex of the destination mesh looks for the vertices of the original within a distance of 0.0001 (0.1 mm, in meters).
+- Each face of the destination mesh is looked for among the faces of the original that have those vertices. Since the face may start at another corner, the matching keeps, for each corner of the face of the destination mesh, the position of the matching corner in the face of the original. That correspondence also holds for the faces generated on the following levels, because each new face keeps its corners at the same positions.
 - If a vertex or a face is not found, the process stops with an error. Another error appears when, on a following level, the vertex map does not agree with that of the previous level.
 
 ## The subset requirement
 
-- For now, the derived mesh must be a subset of the original: every vertex and every face of its first level must exist, in the same position, on the first level of the original.
-- What may change: the order of the vertices and faces (for example, after going through another exporter), which faces remain, and the corner where each face starts. Seams may also be welded.
+- For now, the destination mesh must be a subset of the original: every vertex and every face of its first level must exist, in the same position, on the first level of the original.
+- What may change: the order of the vertices and faces (for example, after going through another exporter), which faces remain, and the corner where each face starts. The destination mesh may also come with seams already closed, where the original has overlapping vertices.
 - What may not: new vertices or faces, or moved vertices.
 
-## Welding the seams
+## Overlapping vertices
 
-- When several vertices of the original fall on the same vertex of the derived mesh, as in a welded seam, the vertex of the derived mesh gets the average of their positions at the highest level.
-- The welding always happens: the `is_to_weld` option has no effect (see `Pending.md`).
+- The radius search of the matching finds every vertex of the original within the distance. So a vertex of the destination mesh at a place where the original has overlapping vertices finds all of them, and its position at the highest level is the average of their positions.
+- Where the original has no overlapping vertices, each vertex of the destination mesh finds a single vertex of the original and copies its position exactly. So "opening" the destination mesh, by splitting vertices, as some programs do, or taking several parts of the same original does not change the shape. In the tests, the vertices of an opening stayed together on every level, and two parts of the same original matched exactly along the cut.
+- Where the destination mesh comes closed over overlapping vertices, the whole seam goes to the average: every vertex along it, including those created by the subdivision, gets the average of the two sides of the original.
+- Where the destination mesh keeps the overlapping vertices apart, only those of the first level go to the average. The vertices created along the opening keep, each one, its own position (see `Pending.md`).
+- The `is_to_weld` option has no effect. It will turn on the closing of the destination mesh (see `Pending.md`).
 
 ## The levels
 
@@ -35,7 +38,7 @@ The code reproduces this order exactly: the faces it generates are identical to 
 
 ## The blend shapes
 
-- With a blend shapes folder, each OBJ file in `files/<folder>/Origin` is projected and written with the same name in `files/<folder>/Destiny`.
+- With a blend shapes folder, each OBJ file in `files/<folder>/Origin` is projected and written with the same name in `files/<folder>/Destiny`, which is created if it does not exist.
 - Each blend shape is the original at the highest level, deformed, and must have the same vertex numbering, as in an export from ZBrush.
 
 ## Limitations
@@ -45,4 +48,4 @@ The code reproduces this order exactly: the faces it generates are identical to 
 
 ## Rejected alternatives
 
-- Matching each vertex with the nearest vertex: it was replaced by the radius search, which returns every vertex of the original at that position. The welding of seams needs all of them, and the nearest-vertex search returns only one.
+- Matching each vertex with the nearest vertex: it was replaced by the radius search, which returns every vertex of the original at that position. Closed seams need all of them, and the nearest-vertex search returns only one.
