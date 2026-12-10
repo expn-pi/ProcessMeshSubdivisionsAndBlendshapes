@@ -322,6 +322,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
             
             destiny_path = self._blend_shapes_folder + "Destiny/"
             
+            os.makedirs(destiny_path, exist_ok=True)
+            
             if is_debug:
                 
                 print(origin_path)
