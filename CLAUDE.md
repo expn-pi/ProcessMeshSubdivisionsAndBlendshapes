@@ -4,13 +4,22 @@ Starting point for Claude to work on this project. The details are in `Docs/`.
 
 ## The project
 
-- Python tools for OBJ meshes exported from ZBrush. The main one generates the highest subdivision level of a mesh derived from another, with the detail sculpted on the original. It also brings the original's blend shapes to the derived mesh.
-- The project was born for the clothes of PANTHEON, a 3D avatar app published on Google Play, but its use is not limited to clothes. A mesh is sculpted once, with its blend shapes, and the project carries that work over to meshes derived from it, such as only the pants of a coverall, without sculpting it all again.
-- For now, the derived mesh must be a subset of the original: every vertex and every face of its first level must exist, in the same position, on the first level of the original. Within that, the order of the vertices and faces and which faces remain may change, and seams may be welded.
+- Python tools for OBJ meshes exported from ZBrush. The main one generates the highest subdivision level of a destination mesh, with the detail sculpted on the original. It also brings the original's blend shapes to the destination mesh.
+- The project was born for the clothes of PANTHEON, a 3D avatar app published on Google Play, but its use is not limited to clothes. A mesh is sculpted once, with its blend shapes, and the project carries that work over to destination meshes made from it, such as only the pants of a coverall, without sculpting it all again.
+- For now, the destination mesh must be a subset of the original: every vertex and every face of its first level must exist, in the same position, on the first level of the original. Within that, the order of the vertices and faces and which faces remain may change, and the destination mesh may come with seams already closed, where the original has overlapping vertices.
 - The first levels of the two meshes are matched by the positions of the vertices. From there up, the project follows the order in which ZBrush numbers the vertices and the faces at each subdivision, with no need to search positions.
 - It works only with quads, and it writes only the vertices and the faces: UVs, normals and materials are left out.
 - There are also a converter between OBJ and CMF, a compact binary format of this project, and a script that converts meshes from inches to meters.
 - Whether this project's GitHub repository will become public is under evaluation. It keeps only what is essential: the code and the documentation. The meshes stay out of Git, in `files/`, at the project root, where the code looks for them.
+
+## Glossary
+
+Terms used in the conversations and in the documentation. In Portuguese, translate them directly.
+
+- **Original mesh:** the mesh sculpted in ZBrush, with its subdivision levels and its blend shapes. In the code, `origin`.
+- **Destination mesh:** the mesh made from a part of the original, at the first level, which receives the detail of the highest level and the blend shapes. In the code, `destiny`.
+- **Overlapping vertices:** different vertices at the same position, within the distance used by the matching.
+- **Close:** to join into a single vertex each group of overlapping vertices that lie on edges of only one polygon. The mesh ends up with fewer vertices. Vertices that only end up at the same position are not closed.
 
 ## Working with the author (read first)
 
@@ -31,14 +40,15 @@ Starting point for Claude to work on this project. The details are in `Docs/`.
 
 ## Changing the repository
 
-- Edit files, commit, push or open pull requests only with the author's permission, given in the same message.
+- Edit files, commit, push or open pull requests only with the author's permission, given in the same message. Claude may ask for that permission when it saves a lot of work.
 - Work through pull requests, from a separate clone of the GitHub repository, never in the author's working folder. Reading his folder is fine, to see his current work or its git state; writing to it is not.
 - When reading the git state of the author's folder, use `git --no-optional-locks`, so that git does not leave behind an `index.lock` that would lock TortoiseGit. In his folder, the files have CRLF line endings, while the repository stores LF, and Claude's git may show that difference as changes.
 - Before a task starts, the author's own work must be committed and pushed to GitHub, so that Claude's changes never mix with his.
-- A single pull request per conversation, opened only at the end. Until then, the commits pile up on a branch, one per change, so that a change can be dropped before the merge. Nothing goes to GitHub before that.
+- A single pull request per conversation, with one commit per change, so that a change can be dropped before the merge. The pull request is opened with the first commit, and each later commit is pushed to it.
 - Documentation changes go in the last commit. Before writing them, Claude shows the author their Portuguese version, one part at a time.
-- The author merges with Squash and merge, so each pull request becomes a single commit on `main`. Then he brings the result to his folder with a Pull in TortoiseGit.
-- Pull requests are opened and updated through GitHub's REST API (`gh api repos/<owner>/<repo>/pulls`).
+- To test before the merge, the author switches his working folder to the pull request branch in TortoiseGit (Fetch, then Switch/Checkout) and runs the entry scripts.
+- The author merges with Squash and merge, so each pull request becomes a single commit on `main`, whose message is the pull request title and description, a repository setting. Then he brings the result to his folder with a Pull in TortoiseGit.
+- In Claude's sessions, GitHub answers only its REST API: `gh auth status` reports the token as invalid, and `gh pr create`, which uses GraphQL, fails. Pull requests are opened, read and updated through `gh api repos/<owner>/<repo>/pulls`.
 - `.gitignore` ignores everything except the folders and the `.py` files. Any other essential file is added as an exception, by name or by folder, in the same commit that creates it.
 - The meshes stay out of the repository, test meshes included, unless the author asks otherwise.
 - Warn the author before any file of 1 MB or more goes into a commit. The repository must stay small, and a file that went into a commit only leaves the history if the history is rewritten.
@@ -50,7 +60,7 @@ Starting point for Claude to work on this project. The details are in `Docs/`.
 - One item per area, saying what each part does and the important decisions, not method by method: the code shows the rest.
 - Each item stays on one line, never wrapped by hand.
 - No pending lists in the messages; they go in `Docs/Pending.md`.
-- Pull request titles and descriptions follow the same format, and the description covers every commit of the pull request.
+- Pull request titles and descriptions follow the same format. The description becomes the message of the squash commit, so it covers every commit of the pull request.
 - Claude's commits and pull requests end with the attribution lines that the Claude app asks for.
 
 ## Scope and simplicity
@@ -128,7 +138,7 @@ Each area's decisions, with their reasons and the alternatives already rejected,
 
 | File | Content |
 |---|---|
-| `Docs/Projection.md` | Carrying the highest level and the blend shapes over to the derived mesh: the subdivision order of ZBrush, on which everything depends, the matching of the first level, the subset requirement, the welding of seams and the limitations |
+| `Docs/Projection.md` | Carrying the highest level and the blend shapes over to the destination mesh: the subdivision order of ZBrush, on which everything depends, the matching of the first level, the subset requirement, the overlapping vertices and the limitations |
 | `Docs/MeshFormats.md` | The OBJ and CMF formats: the role of each, what each keeps, and the decisions about normals and UVs |
 | `Docs/Pending.md` | Known problems and tasks waiting to be done |
 
