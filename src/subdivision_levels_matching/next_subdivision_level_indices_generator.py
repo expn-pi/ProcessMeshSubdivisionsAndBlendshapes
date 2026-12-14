@@ -7,30 +7,30 @@ from subdivision_levels_matching.obj_data_manager import ObjDataManager
 
 class NextSubdivisionLevelIndicesGenerator:
 
-    def __init__(self, actual_model_level):
+    def __init__(self, current_model_level):
         
         # initialize
 
-        self._actual_model_level = actual_model_level
+        self._current_model_level = current_model_level
 
         # vertex
 
-        self._actual_vertices = []
-        self._count_actual_vertices = 0
+        self._current_vertices = []
+        self._count_current_vertices = 0
         self._count_next_vertices = 0
 
         self._get_vertices_data()
 
         # faces
 
-        self._len_actual_polygons= 0
-        self._actual_polygons = []
+        self._len_current_polygons= 0
+        self._current_polygons = []
 
         self._get_polygons_data()
 
         # edges
 
-        self._edges = [None] * self._count_actual_vertices
+        self._edges = [None] * self._count_current_vertices
         
         # map levels
         
@@ -109,7 +109,7 @@ class NextSubdivisionLevelIndicesGenerator:
         
         all_next_level_polygons = []
         
-        for i in range(self._len_actual_polygons):
+        for i in range(self._len_current_polygons):
             
             next_level_polygons = self.get_next_level_polygons(i)
             
@@ -127,9 +127,9 @@ class NextSubdivisionLevelIndicesGenerator:
 
     def _get_vertices_data(self):
 
-        len_vertices = self._actual_model_level.get_len_vertices()
+        len_vertices = self._current_model_level.get_len_vertices()
         
-        self._count_actual_vertices = len_vertices
+        self._count_current_vertices = len_vertices
 
         self._count_next_vertices = len_vertices
         
@@ -138,9 +138,10 @@ class NextSubdivisionLevelIndicesGenerator:
 
     def _get_polygons_data(self):
 
-        self._actual_polygons = self._actual_model_level.get_polygons()
+        self._current_polygons = \
+            self._current_model_level.get_polygons()
 
-        self._len_actual_polygons = len(self._actual_polygons)
+        self._len_current_polygons = len(self._current_polygons)
 
     # get the next level polygons
 
@@ -157,13 +158,13 @@ class NextSubdivisionLevelIndicesGenerator:
             
             print(message)
 
-        for i in range(self._len_actual_polygons):
+        for i in range(self._len_current_polygons):
 
             if is_debug:
 
                 str_i = str(i)
 
-                message = "\t\tactual polygon:\t" + str_i
+                message = "\t\tcurrent polygon:\t" + str_i
                 
                 if is_details:
                     
@@ -171,7 +172,7 @@ class NextSubdivisionLevelIndicesGenerator:
 
                 print(message)
 
-            polygon = self._actual_polygons[i]
+            polygon = self._current_polygons[i]
 
             len_face = len(polygon)
 

@@ -460,9 +460,9 @@ class ObjDataManager:
         
         for i in range(len_polygon):
             
-            actual_vertex_index = polygon[i]
+            current_vertex_index = polygon[i]
             
-            is_equal = actual_vertex_index == vertex_index_to_find
+            is_equal = current_vertex_index == vertex_index_to_find
             
             if is_equal:
                 

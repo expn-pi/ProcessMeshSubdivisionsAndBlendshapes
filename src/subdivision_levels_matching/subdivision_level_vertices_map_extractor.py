@@ -128,7 +128,7 @@ class SubdivisionLevelVerticesMapExtractor:
                     str_origin_polygon_index = str(origin_polygon_index)
                     
                     message = \
-                        "\tactualLevelPolygon\tdestiny\t" + str_i + \
+                        "\tcurrentLevelPolygon\tdestiny\t" + str_i + \
                         "\torigin:\t" + str_origin_polygon_index
                     
                     print(message)
@@ -202,7 +202,7 @@ class SubdivisionLevelVerticesMapExtractor:
 
             if is_last_level_index:
                 
-                self._check_actual_subdivision_mapped_vertex_indices(
+                self._check_current_subdivision_mapped_vertex_indices(
                     destiny_vertex_index, origin_vertex_index
                 )
 
@@ -229,7 +229,7 @@ class SubdivisionLevelVerticesMapExtractor:
             
             origin_vertices_indices_set.add(origin_vertex_index)
     
-    def _check_actual_subdivision_mapped_vertex_indices(
+    def _check_current_subdivision_mapped_vertex_indices(
         self, destiny_vertex_index, origin_vertex_index
     ):
         is_debug = False

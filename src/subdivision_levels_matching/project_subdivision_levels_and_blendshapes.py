@@ -49,8 +49,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         self._match_obj_data = None
         
-        self._obj_origin_actual_level = None
-        self._obj_destiny_actual_level = None
+        self._obj_origin_current_level = None
+        self._obj_destiny_current_level = None
         
         self._origin_next_indices = None
         self._destiny_next_indices = None
@@ -202,22 +202,22 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         is_debug = True
 
-        self._obj_origin_actual_level = self._obj_first_level
+        self._obj_origin_current_level = self._obj_first_level
         
-        self._obj_destiny_actual_level = obj_destiny_first_level
+        self._obj_destiny_current_level = obj_destiny_first_level
         
         self._match_obj_data = MatchObjData(is_to_weld)
         
         self._match_obj_data.\
             map_data(
-                self._obj_origin_actual_level,
-                self._obj_destiny_actual_level
+                self._obj_origin_current_level,
+                self._obj_destiny_current_level
             )
         
         last_level_index = self._levels -1
         
         # match_obj_data
-        # obj_origin_actual_level, obj_destiny_actual_level,
+        # obj_origin_current_level, obj_destiny_current_level,
         # origin_next_indices, destiny_next_indices
         
         for i in range(self._levels):
@@ -254,13 +254,13 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         #   do it for origin file
         self._origin_next_indices =\
             NextSubdivisionLevelIndicesGenerator(
-                self._obj_origin_actual_level
+                self._obj_origin_current_level
             )
 
         #   do it for destiny file
         self._destiny_next_indices =\
             NextSubdivisionLevelIndicesGenerator(
-                self._obj_destiny_actual_level
+                self._obj_destiny_current_level
             )
         
         #   get vertices map
@@ -283,10 +283,10 @@ class ProjectSubdivisionLevelsAndBlendshapes:
             #   get fake obj data manager,
             #       to be used in next iteration
             
-            self._obj_origin_actual_level =\
+            self._obj_origin_current_level =\
                 self._origin_next_indices.get_next_level_data()
             
-            self._obj_destiny_actual_level =\
+            self._obj_destiny_current_level =\
                 self._destiny_next_indices.get_next_level_data()
             
             #   update the matching for next subdivision level
@@ -296,8 +296,8 @@ class ProjectSubdivisionLevelsAndBlendshapes:
             self._match_obj_data.\
                 map_by_last_level_data(
                     next_level_vertices_map,
-                    self._obj_origin_actual_level,
-                    self._obj_destiny_actual_level
+                    self._obj_origin_current_level,
+                    self._obj_destiny_current_level
                 )
         else:
             

@@ -106,7 +106,7 @@ class MatchObjData:
     ):
         return self._mapped_polygons_indices[polygon_index]
     
-    # mapping actual level
+    # mapping current level
     
     #   mapping vertex
     

@@ -26,16 +26,16 @@ class ObjPolygonsMatching:
             raise Exception("Not found!")
     
     def _search_all_possible_polygons(
-        self, actual_vertex_index, len_vertices,
+        self, current_vertex_index, len_vertices,
         mapped_vertices_polygon, possible_polygon
     ):
-        is_not_finished = actual_vertex_index < len_vertices
+        is_not_finished = current_vertex_index < len_vertices
         
         if is_not_finished:
             
             return \
-                self._process_actual_index(
-                    actual_vertex_index, len_vertices,
+                self._process_current_index(
+                    current_vertex_index, len_vertices,
                     mapped_vertices_polygon, possible_polygon        
                 )
             
@@ -58,20 +58,20 @@ class ObjPolygonsMatching:
                 
                 return (-1, None)
         
-    def _process_actual_index(
-        self, actual_vertex_index, len_vertices,
+    def _process_current_index(
+        self, current_vertex_index, len_vertices,
         mapped_vertices_polygon, possible_polygon        
     ):
         is_debug = False
         
         polygon_vertices_mapped =\
-            mapped_vertices_polygon[actual_vertex_index]
+            mapped_vertices_polygon[current_vertex_index]
             
         len_polygon_vertices_mapped = len(polygon_vertices_mapped)
         
         if is_debug:
             
-            str_actual_vertex_index = str(actual_vertex_index)
+            str_current_vertex_index = str(current_vertex_index)
             
             str_len_vertices = str(len_vertices)
             
@@ -79,7 +79,7 @@ class ObjPolygonsMatching:
                 str(len_polygon_vertices_mapped)
             
             message =\
-                "\titerating:\t" + str_actual_vertex_index +\
+                "\titerating:\t" + str_current_vertex_index +\
                 "\tof\t" + str_len_vertices + \
                 "\tpossibles:\t" + str_len_polygon_vertices_mapped
             
@@ -89,7 +89,7 @@ class ObjPolygonsMatching:
             
             vertex_index = polygon_vertices_mapped[i]
             
-            possible_polygon[actual_vertex_index] = vertex_index
+            possible_polygon[current_vertex_index] = vertex_index
             
             if is_debug:
                 
@@ -103,7 +103,7 @@ class ObjPolygonsMatching:
                     
                 print(message)
         
-            next_vertex_index = actual_vertex_index + 1
+            next_vertex_index = current_vertex_index + 1
             
             (polygon_index, polygon_vertices) = \
                 self._search_all_possible_polygons(
