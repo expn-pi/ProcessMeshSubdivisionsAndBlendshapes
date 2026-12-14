@@ -38,38 +38,6 @@ class NextSubdivisionLevelIndicesGenerator:
         
         self._get_next_level_polygons()
     
-    def get_destiny_next_level_data(self, origin_next_level_data):
-        
-        is_debug = False
-
-        destiny_next_level_data = ObjDataManager()
-        
-        destiny_next_polygons = \
-            self._destiny_next_indices.get_all_next_level_polygons()
-        
-        if is_debug:
-            
-            self._debug_polygons(destiny_next_polygons)
-        
-        #
-        
-        self._next_level_origin_vertices =\
-            origin_next_level_data.get_vertices()
-        
-        len_next_level_destiny_vertices = \
-            self._destiny_next_indices.get_len_next_level_destiny_vertices()
-            
-        self._next_level_destiny_vertices = \
-            [None] * len_next_level_destiny_vertices;
-            
-        self._get_polygons_vertices_positions()
-        
-        destiny_next_level_data.set_external_data(
-            self._next_level_destiny_vertices, destiny_next_polygons
-        )
-        
-        return destiny_next_level_data
-    
     def get_next_level_data(self):
         
         next_level_data = ObjDataManager()
