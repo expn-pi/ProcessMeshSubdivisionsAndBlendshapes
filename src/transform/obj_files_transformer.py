@@ -29,6 +29,10 @@ class ObjFilesTransformer:
             
             path = self._paths_manager.get_obj_file_path(file_name)
             
+            folder_path = os.path.dirname(path)
+            
+            self._create_missing_folder(folder_path)
+            
             self._transform_file(path)
     
     # private
@@ -39,22 +43,27 @@ class ObjFilesTransformer:
         
         folder_path = self._paths_manager.get_files_folder_path(folder)
         
+        self._create_missing_folder(folder_path)
+        
+        search_path = self._paths_manager.get_obj_file_path(file_name)
+        
+        paths = glob.glob(search_path)
+        
+        for path in paths:
+            
+            self._transform_file(path)
+    
+    def _create_missing_folder(self, folder_path):
+        
         is_folder_exists = os.path.exists(folder_path)
         
-        if is_folder_exists:
-            
-            search_path = \
-                self._paths_manager.get_obj_file_path(file_name)
-            
-            paths = glob.glob(search_path)
-            
-            for path in paths:
-                
-                self._transform_file(path)
+        is_folder_missing = not is_folder_exists
         
-        else:
+        if is_folder_missing:
             
-            message = "File Folder Path not found:\t" + folder_path
+            os.makedirs(folder_path)
+            
+            message = "Input folder created, empty:\t" + folder_path
             
             raise Exception(message)
     
