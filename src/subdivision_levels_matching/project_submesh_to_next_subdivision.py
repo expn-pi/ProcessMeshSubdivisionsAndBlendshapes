@@ -6,8 +6,8 @@ class ProjectSubmeshToNextSubdivision:
         
         self._vertices_map = vertices_map
         
-        self._destiny_poligons = \
-            destiny_indices.get_all_next_level_poligons()
+        self._destiny_polygons = \
+            destiny_indices.get_all_next_level_polygons()
 
     def get_projected_origin_data(
         self, origin_obj_data
@@ -19,7 +19,7 @@ class ProjectSubmeshToNextSubdivision:
         
         destiny_obj_data.\
             set_external_data(
-                destiny_vertices, self._destiny_poligons
+                destiny_vertices, self._destiny_polygons
             )
             
         return destiny_obj_data

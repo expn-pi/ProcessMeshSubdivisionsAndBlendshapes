@@ -1,7 +1,7 @@
 from scipy.spatial import KDTree
 
-from subdivision_levels_matching.obj_poligons_matching \
-    import ObjPoligonsMatching
+from subdivision_levels_matching.obj_polygons_matching \
+    import ObjPolygonsMatching
 
 
 class MatchObjData:
@@ -18,9 +18,9 @@ class MatchObjData:
         
         # self._vertices_distances = None
         
-        self._mapped_poligons_indices = []
+        self._mapped_polygons_indices = []
         
-        self._len_mapped_poligons_indices = 0
+        self._len_mapped_polygons_indices = 0
         
         # weld data
         
@@ -65,7 +65,7 @@ class MatchObjData:
             
             # self._debug_map_vertices(indices, distances)
 
-        self._map_poligons(origin_obj, destiny_obj)
+        self._map_polygons(origin_obj, destiny_obj)
 
     def map_by_last_level_data(
         self, all_vertices_indices_map,
@@ -89,7 +89,7 @@ class MatchObjData:
                 
             print(message)
         
-        self._map_poligons(
+        self._map_polygons(
             origin_last_level_data, destiny_last_level_data
         )
     
@@ -97,14 +97,14 @@ class MatchObjData:
         
         return self._all_vertices_indices_map
     
-    def get_len_mapped_poligons(self):
+    def get_len_mapped_polygons(self):
         
-        return self._len_mapped_poligons_indices;
+        return self._len_mapped_polygons_indices;
     
-    def get_mapped_poligon_indices(
-        self, poligon_index
+    def get_mapped_polygon_indices(
+        self, polygon_index
     ):
-        return self._mapped_poligons_indices[poligon_index]
+        return self._mapped_polygons_indices[polygon_index]
     
     # mapping actual level
     
@@ -131,139 +131,139 @@ class MatchObjData:
         if is_debug:
             self._debug_all_vertices_map()
       
-    # mapping poligons
-    def _map_poligons(self, origin_obj, destiny_obj):
+    # mapping polygons
+    def _map_polygons(self, origin_obj, destiny_obj):
         
         is_debug = False
         
-        # create the origin ObjPoligonsMatching
+        # create the origin ObjPolygonsMatching
         
-        poligons_by_vertices =\
-            origin_obj.get_index_poligons_by_vertices()
+        polygons_by_vertices =\
+            origin_obj.get_index_polygons_by_vertices()
         
-        obj_poligons_maching =\
-            ObjPoligonsMatching(poligons_by_vertices);
+        obj_polygons_matching =\
+            ObjPolygonsMatching(polygons_by_vertices);
 
-        # get the destiny poligons
+        # get the destiny polygons
         
-        destiny_poligons = destiny_obj.get_poligons()
+        destiny_polygons = destiny_obj.get_polygons()
         
-        len_destiny_poligons = len(destiny_poligons)
+        len_destiny_polygons = len(destiny_polygons)
         
         if is_debug:
             
-            str_len_destiny_poligons = str(len_destiny_poligons)
+            str_len_destiny_polygons = str(len_destiny_polygons)
 
             message =\
-                "MatchObjData:\t_map_poligons:\t" \
-                + str_len_destiny_poligons
+                "MatchObjData:\t_map_polygons:\t" \
+                + str_len_destiny_polygons
             
             print(message)
         
-        # iterate each destiny poligon
-        for i in range(len_destiny_poligons):
+        # iterate each destiny polygon
+        for i in range(len_destiny_polygons):
             
-            # for each destiny poligon
+            # for each destiny polygon
             
-            destiny_poligon = destiny_poligons[i]
+            destiny_polygon = destiny_polygons[i]
             
             if is_debug:
                 
                 str_i = str(i)
                 
-                message = "\tpoligon destiny:\t" + str_i
+                message = "\tpolygon destiny:\t" + str_i
 
                 print(message)
             
-            # get the mapped vertices poligon
+            # get the mapped vertices polygon
             #   witch is each possible vertices conversion,
-            #   for a poligon
+            #   for a polygon
             
-            mapped_vertices_poligon = \
-                self._get_mapped_destiny_poligon_vertices(
-                    destiny_poligon
+            mapped_vertices_polygon = \
+                self._get_mapped_destiny_polygon_vertices(
+                    destiny_polygon
                 )
             
-            # get a poligon index and the "poligon vertices"
-            #   the first is a index of a origin poligon
+            # get a polygon index and the "polygon vertices"
+            #   the first is a index of a origin polygon
             #   the second is the
             
-            (poligon_index, poligon_vertices) = \
-                obj_poligons_maching.\
-                    get_poligon_index(mapped_vertices_poligon)
+            (polygon_index, polygon_vertices) = \
+                obj_polygons_matching.\
+                    get_polygon_index(mapped_vertices_polygon)
             
-            origin_poligon_map = \
+            origin_polygon_map = \
                 origin_obj.\
-                    get_poligon_vertices_positions_map(
-                        poligon_index, poligon_vertices
+                    get_polygon_vertices_positions_map(
+                        polygon_index, polygon_vertices
                     )
                     
-            mapped_poligon_indices = {
-                'index': poligon_index, 'map': origin_poligon_map
+            mapped_polygon_indices = {
+                'index': polygon_index, 'map': origin_polygon_map
             }
 
             if is_debug:
                 
-                str_origin_poligon_map = \
-                    self._get_str_poligon_map(
-                        mapped_poligon_indices
+                str_origin_polygon_map = \
+                    self._get_str_polygon_map(
+                        mapped_polygon_indices
                     )
                 
                 message = \
-                    "\t\tpoligon origin:\t" +\
-                    str_origin_poligon_map
+                    "\t\tpolygon origin:\t" +\
+                    str_origin_polygon_map
 
                 print(message)
             
-            self._mapped_poligons_indices.\
-                append(mapped_poligon_indices)
+            self._mapped_polygons_indices.\
+                append(mapped_polygon_indices)
             
-            self._len_mapped_poligons_indices += 1
+            self._len_mapped_polygons_indices += 1
 
-    def _get_str_poligon_map(self, poligon_map):
+    def _get_str_polygon_map(self, polygon_map):
         
-        poligon_index = poligon_map['index']
+        polygon_index = polygon_map['index']
         
-        str_index = str(poligon_index)
+        str_index = str(polygon_index)
         
-        str_poligon_map = "index:\t" + str_index + "\tmap:"
+        str_polygon_map = "index:\t" + str_index + "\tmap:"
         
-        is_valid = poligon_index != -1
+        is_valid = polygon_index != -1
         
         if is_valid:
             
-            vertices_positions_map = poligon_map['map']
+            vertices_positions_map = polygon_map['map']
             
             for vertex_index in vertices_positions_map:
                 
                 str_vertex_index = str(vertex_index)
                 
-                str_poligon_map += "\t" + str_vertex_index
+                str_polygon_map += "\t" + str_vertex_index
         else:
-            str_poligon_map + "\tNone"
+            str_polygon_map + "\tNone"
             
-        return str_poligon_map
+        return str_polygon_map
         
-    def _get_mapped_destiny_poligon_vertices(
-        self, destiny_poligon
+    def _get_mapped_destiny_polygon_vertices(
+        self, destiny_polygon
     ):
         is_debug = False
         
-        mapped_vertices_poligon = []
+        mapped_vertices_polygon = []
         
-        len_destiny_poligon = len(destiny_poligon)
+        len_destiny_polygon = len(destiny_polygon)
         
         if is_debug:
 
             message = \
                 "\t\tMatchObjData:\t" +\
-                "_get_mapped_destiny_poligon_vertices"
+                "_get_mapped_destiny_polygon_vertices"
             
             print(message)
         
-        for i in range(len_destiny_poligon):
+        for i in range(len_destiny_polygon):
             
-            destiny_vertex_index = destiny_poligon[i]
+            destiny_vertex_index = destiny_polygon[i]
             
             # origin_vertex_index = \
             #    self._map_vertices_indices[destiny_vertex_index]
@@ -287,14 +287,14 @@ class MatchObjData:
                 
                 if is_debug:
                     
-                    self._debug_poligon_vertices_map(
+                    self._debug_polygon_vertices_map(
                         i, destiny_vertex_index,
                         origin_vertex_index
                     )
                 
-            mapped_vertices_poligon.append(mapped_origin_vertices)
+            mapped_vertices_polygon.append(mapped_origin_vertices)
                 
-        return mapped_vertices_poligon
+        return mapped_vertices_polygon
     
     # Debug
     
@@ -346,7 +346,7 @@ class MatchObjData:
                 
             print(message)    
     
-    def _debug_poligon_vertices_map(
+    def _debug_polygon_vertices_map(
         self, index, destiny_vertex_index, origin_vertex_index
     ):
         str_index = str(index)

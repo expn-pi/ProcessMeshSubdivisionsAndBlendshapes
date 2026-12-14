@@ -64,7 +64,7 @@ class OBJFilesCompactor:
         
         # obj_data_manager = ObjDataManager()
         
-        # obj_data_manager.load_binay(file_path)
+        # obj_data_manager.load_binary(file_path)
         
         # file_path = self._paths_manager.get_obj_file_path(file_name)
         

@@ -50,7 +50,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         self._match_obj_data = None
         
         self._obj_origin_actual_level = None
-        self._obj_destiny_actual_leve = None
+        self._obj_destiny_actual_level = None
         
         self._origin_next_indices = None
         self._destiny_next_indices = None
@@ -65,9 +65,9 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         (obj_first_level, obj_last_level) =\
             self._get_sorted_obj(obj_0, obj_1)
             
-        len_first_level = obj_first_level.get_len_poligons()
+        len_first_level = obj_first_level.get_len_polygons()
         
-        len_last_level = obj_last_level.get_len_poligons()
+        len_last_level = obj_last_level.get_len_polygons()
         
         self._levels = \
             self._get_subdivision_levels(
@@ -84,7 +84,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         else:
             
-            message = "The poligons files size does not match!"
+            message = "The polygons files size does not match!"
             
             print(message)
 
@@ -120,7 +120,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         else:
             
             message =\
-                "You need assign valids subdivisions files First!"
+                "You need to assign valid subdivision files first!"
             
             print(message)
     
@@ -130,9 +130,9 @@ class ProjectSubdivisionLevelsAndBlendshapes:
     
     def _get_sorted_obj(self, obj_0, obj_1):
         
-        len_0 = obj_0.get_len_poligons()
+        len_0 = obj_0.get_len_polygons()
         
-        len_1 = obj_1.get_len_poligons()
+        len_1 = obj_1.get_len_polygons()
         
         is_sorted = len_0 < len_1
         
@@ -214,7 +214,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
                 self._obj_destiny_actual_level
             )
         
-        last_leve_index = self._levels -1
+        last_level_index = self._levels -1
         
         # match_obj_data
         # obj_origin_actual_level, obj_destiny_actual_level,
@@ -232,7 +232,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
                 
                 print(message)
             
-            is_not_last_level = i < last_leve_index
+            is_not_last_level = i < last_level_index
 
             project = \
                 self._process_next_level(is_not_last_level)
@@ -249,7 +249,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
     def _process_next_level(
         self, is_not_last_level
     ):
-        # get the next level poligons and vertices indices
+        # get the next level polygons and vertices indices
         
         #   do it for origin file
         self._origin_next_indices =\
@@ -358,7 +358,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
                 
                 obj_destiny_data.save(destiny_file_path)
         
-    #       auxiliare
+    #       auxiliary
     
     def _load_obj(self, file_name):
         

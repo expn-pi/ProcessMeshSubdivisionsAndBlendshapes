@@ -14,7 +14,7 @@ project = \
         project_root, blend_shapes_folder="Coverall"
     )
 
-blenshapes_path = []
+blendshapes_path = []
 
 
 project.\
