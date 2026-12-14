@@ -14,8 +14,6 @@ project = \
         project_root, blend_shapes_folder="Coverall"
     )
 
-blenshapes_path = []
-
 
 project.\
     set_origin_subdivisions_files(

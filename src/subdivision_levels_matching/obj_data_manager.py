@@ -8,11 +8,11 @@ class ObjDataManager:
         
         self._len_vertices = 0
         
-        self._poligons = []
+        self._polygons = []
         
-        self._len_poligons = 0
+        self._len_polygons = 0
         
-        self._poligons_by_vertices = [];
+        self._polygons_by_vertices = [];
     
     def load_file(self, path):
 
@@ -30,7 +30,7 @@ class ObjDataManager:
         
         self._load_vertices_binary(file)
         
-        self._load_poligon_binary(file)
+        self._load_polygon_binary(file)
         
         file.close()
 
@@ -42,7 +42,7 @@ class ObjDataManager:
         
         file.write("")
         
-        self._save_poligons(file)
+        self._save_polygons(file)
         
         file.close()
  
@@ -52,21 +52,21 @@ class ObjDataManager:
         
         self._save_binary_vertices(file)
         
-        self._save_binary_poligons(file)
+        self._save_binary_polygons(file)
         
         file.close()
 
-    def set_external_data(self, vertices, poligons):
+    def set_external_data(self, vertices, polygons):
         
         self._vertices = vertices
         
         self._len_vertices = len(vertices)
         
-        self._poligons = poligons
+        self._polygons = polygons
         
-        self._len_poligons = len(poligons)
+        self._len_polygons = len(polygons)
     
-    def set_basic_subdivision_level_data(self, len_vertices, poligons):
+    def set_basic_subdivision_level_data(self, len_vertices, polygons):
         
         is_debug = False
         
@@ -82,9 +82,9 @@ class ObjDataManager:
         
         self._len_vertices = len_vertices
         
-        self._poligons = poligons
+        self._polygons = polygons
         
-        self._len_poligons = len(poligons)
+        self._len_polygons = len(polygons)
     
     def get_len_vertices(self):
         
@@ -94,75 +94,75 @@ class ObjDataManager:
 
         return self._vertices
     
-    def get_len_poligons(self):
+    def get_len_polygons(self):
         
-        return self._len_poligons;
+        return self._len_polygons;
         
-    def get_poligons(self):
+    def get_polygons(self):
         
-        return self._poligons
+        return self._polygons
     
-    def get_index_poligons_by_vertices(self):
+    def get_index_polygons_by_vertices(self):
         
         is_debug = False
         
-        self._init_poligons_by_vertices()
+        self._init_polygons_by_vertices()
         
         if is_debug:
             
             str_len_vertices = str(self._len_vertices)
             
             message =\
-                "ObjDataManager:\tindex_poligons_by_vertices\t" + \
+                "ObjDataManager:\tindex_polygons_by_vertices\t" + \
                 str_len_vertices
                 
             print(message)
             
-        for i in range(self._len_poligons):
+        for i in range(self._len_polygons):
             
             if is_debug:
                 
                 str_i = str(i)
                 
-                message = "\tpoligon:\t" + str_i
+                message = "\tpolygon:\t" + str_i
                 
                 print(message)
                 
-            self._index_poligon_by_vertices(i)
+            self._index_polygon_by_vertices(i)
         
-        return self._poligons_by_vertices
+        return self._polygons_by_vertices
     
-    def get_poligon_vertices_positions_map(
-        self, poligon_index, poligon_destiny
+    def get_polygon_vertices_positions_map(
+        self, polygon_index, polygon_destiny
     ):
         
         is_debug = False
         
         if is_debug:
             
-            str_poligon_index = str(poligon_index)
+            str_polygon_index = str(polygon_index)
             
             message = \
-                "_get_vertices_positions_map:\t" + str_poligon_index
+                "_get_vertices_positions_map:\t" + str_polygon_index
                 
             print(message)
         
-        # get the matched poligon origin
-        poligon_origin = self._poligons[poligon_index]
+        # get the matched polygon origin
+        polygon_origin = self._polygons[polygon_index]
         
-        len_poligon_destiny = len(poligon_destiny)
+        len_polygon_destiny = len(polygon_destiny)
         
         vertices_positions_map = []
         
-        # iterate each destiny poligon vertex
-        for i in range(len_poligon_destiny):
+        # iterate each destiny polygon vertex
+        for i in range(len_polygon_destiny):
             
             #get the destiny vertex
-            vertex_destiny = poligon_destiny[i]
+            vertex_destiny = polygon_destiny[i]
             
             vertex_position = \
-                self._get_poligon_vertex_position(
-                    vertex_destiny, poligon_origin
+                self._get_polygon_vertex_position(
+                    vertex_destiny, polygon_origin
                 )
             
             if is_debug:
@@ -191,15 +191,16 @@ class ObjDataManager:
                 
         if line.startswith('v '):
             
-            vertex = self._getVertex(line)
+            vertex = self._get_vertex(line)
             
             if is_debug:
                 
-                sCountVertices = str(self._len_vertices)
+                str_count_vertices = str(self._len_vertices)
                 
-                sVertex = self._get_debug_vertex(vertex)
+                str_vertex = self._get_debug_vertex(vertex)
                     
-                message = sCountVertices + "\t:\tvertice:\t" + sVertex
+                message = \
+                    str_count_vertices + "\t:\tvertex:\t" + str_vertex
                     
                 print(message)
                 
@@ -209,27 +210,27 @@ class ObjDataManager:
             
         if line.startswith('f '):
             
-            poligon = self._get_poligon(line)
+            polygon = self._get_polygon(line)
             
             if is_debug:
                 
-                str_count_poligons = str(self._len_poligons)
+                str_count_polygons = str(self._len_polygons)
                 
-                str_poligon = self._get_debug_poligon(poligon)
+                str_polygon = self._get_debug_polygon(polygon)
                 
                 message =\
-                    str_count_poligons +\
-                    "\t:\tpoligon:\t" + str_poligon
+                    str_count_polygons +\
+                    "\t:\tpolygon:\t" + str_polygon
                     
                 print(message)
                 
-            self._poligons.append(poligon)
+            self._polygons.append(polygon)
             
-            self._len_poligons += 1
+            self._len_polygons += 1
     
-    def _getVertex(self, line):
+    def _get_vertex(self, line):
         
-        isDebug = False
+        is_debug = False
         
         coordinates = []
         
@@ -237,15 +238,15 @@ class ObjDataManager:
         
         tokens_1 = tokens_0.split()
         
-        if isDebug:
+        if is_debug:
             
             print(tokens_0)
             
             print(tokens_1)
             
-        tokensToRead = tokens_1[1:]
+        tokens_to_read = tokens_1[1:]
         
-        for token in tokensToRead:
+        for token in tokens_to_read:
             
             coordinate = float(token)
             
@@ -253,9 +254,9 @@ class ObjDataManager:
         
         return coordinates
         
-    def _get_poligon(self, line):
+    def _get_polygon(self, line):
         
-        isDebug = False
+        is_debug = False
         
         indices = []
         
@@ -263,19 +264,19 @@ class ObjDataManager:
         
         tokens_1 = tokens_0.split()
         
-        if isDebug:
+        if is_debug:
             
             print(tokens_0)
             
             print(tokens_1)
         
-        tokensToRead = tokens_1[1:]
+        tokens_to_read = tokens_1[1:]
         
-        for token in tokensToRead:
+        for token in tokens_to_read:
             
-            tokenSplit =  token.split('/')
+            token_split =  token.split('/')
             
-            str_vertex_index = tokenSplit[0]
+            str_vertex_index = token_split[0]
             
             vertex_file_index = int(str_vertex_index)
             
@@ -303,25 +304,25 @@ class ObjDataManager:
             
             self._vertices.append(vertex)
     
-    def _load_poligon_binary(self, file):
+    def _load_polygon_binary(self, file):
         
-        self._poligons = []
+        self._polygons = []
         
-        self._len_poligons =  self._read_file_number('i', file)
+        self._len_polygons =  self._read_file_number('i', file)
         
-        for i in range(self._len_poligons):
+        for i in range(self._len_polygons):
             
-            len_poligon = self._read_file_number('i', file)
+            len_polygon = self._read_file_number('i', file)
             
-            poligon =[]
+            polygon =[]
             
-            for i in range(len_poligon):
+            for i in range(len_polygon):
                 
                 vertex_index = self._read_file_number('i', file)
                 
-                poligon.append(vertex_index)
+                polygon.append(vertex_index)
             
-            self._poligons.append(poligon)
+            self._polygons.append(polygon)
         
     #    save a file
     
@@ -343,21 +344,21 @@ class ObjDataManager:
             
             file.write(line)
 
-    def _save_poligons(self, file):
+    def _save_polygons(self, file):
         
-        for i in range(self._len_poligons):
+        for i in range(self._len_polygons):
             
-            poligon = self._poligons[i]
+            polygon = self._polygons[i]
             
             line = "f"
             
-            for vertex_index in poligon:
+            for vertex_index in polygon:
                 
-                file_vertext_index = vertex_index + 1
+                file_vertex_index = vertex_index + 1
                 
-                str_file_vertext_index = str(file_vertext_index)
+                str_file_vertex_index = str(file_vertex_index)
                 
-                line += " " + str_file_vertext_index
+                line += " " + str_file_vertex_index
                 
             line += "\n"
             
@@ -381,59 +382,59 @@ class ObjDataManager:
                 
                 file.write(sp_coordinate)
             
-    def _save_binary_poligons(self, file):
+    def _save_binary_polygons(self, file):
         
-        sp_len_poligons = struct.pack('i', self._len_poligons)
+        sp_len_polygons = struct.pack('i', self._len_polygons)
         
-        file.write(sp_len_poligons)
+        file.write(sp_len_polygons)
         
-        for i in range(self._len_poligons):
+        for i in range(self._len_polygons):
             
-            poligon = self._poligons[i]
+            polygon = self._polygons[i]
             
-            len_poligon = len(poligon)
+            len_polygon = len(polygon)
             
-            sp_len_poligon = struct.pack('i', len_poligon)
+            sp_len_polygon = struct.pack('i', len_polygon)
             
-            file.write(sp_len_poligon)
+            file.write(sp_len_polygon)
             
-            for j in range(len_poligon):
+            for j in range(len_polygon):
         
-                vertex_index = poligon[j]
+                vertex_index = polygon[j]
                 
                 sp_vertex_index = struct.pack('i', vertex_index)
                 
                 file.write(sp_vertex_index)
     # index the data
     
-    def _init_poligons_by_vertices(self):
+    def _init_polygons_by_vertices(self):
         
         for i in range(self._len_vertices):
             
-            poligons_index_set = set([])
+            polygons_index_set = set([])
             
-            self._poligons_by_vertices.append(poligons_index_set)
+            self._polygons_by_vertices.append(polygons_index_set)
     
-    def _index_poligon_by_vertices(self, poligon_index):
+    def _index_polygon_by_vertices(self, polygon_index):
         
         is_debug = False
         
-        poligon = self._poligons[poligon_index]
+        polygon = self._polygons[polygon_index]
         
-        len_poligon = len(poligon)
+        len_polygon = len(polygon)
         
         if is_debug:
             
-            str_poligon_index = str(poligon_index)
+            str_polygon_index = str(polygon_index)
             
             message = \
-                "\t\t_index_poligon_by_vertices:\t" + str_poligon_index
+                "\t\t_index_polygon_by_vertices:\t" + str_polygon_index
             
             print(message)
 
-        for i in range(len_poligon):
+        for i in range(len_polygon):
             
-            vertex_index = poligon[i]
+            vertex_index = polygon[i]
             
             if is_debug:
                 
@@ -444,31 +445,31 @@ class ObjDataManager:
                 
                 print(message)
             
-            poligons_index_set = \
-                self._poligons_by_vertices[vertex_index]
+            polygons_index_set = \
+                self._polygons_by_vertices[vertex_index]
             
-            poligons_index_set.add(poligon_index)
+            polygons_index_set.add(polygon_index)
             
-            self._poligons_by_vertices[vertex_index] = \
-                poligons_index_set
+            self._polygons_by_vertices[vertex_index] = \
+                polygons_index_set
 
-    # NOT IN USE YEAT
+    # NOT IN USE YET
 
-    def _get_poligon_vertex_position(self, vertex_index_to_find, poligon):
+    def _get_polygon_vertex_position(self, vertex_index_to_find, polygon):
         
-        len_poligon = len(poligon)
+        len_polygon = len(polygon)
         
-        for i in range(len_poligon):
+        for i in range(len_polygon):
             
-            actual_vertex_index = poligon[i]
+            current_vertex_index = polygon[i]
             
-            is_equal = actual_vertex_index == vertex_index_to_find
+            is_equal = current_vertex_index == vertex_index_to_find
             
             if is_equal:
                 
                 return i
         
-        message = "Vertex index not found! Is really the same poligon?"
+        message = "Vertex index not found! Is really the same polygon?"
         
         raise Exception(message)
         
@@ -476,29 +477,29 @@ class ObjDataManager:
     
     def _get_debug_vertex(self, vertex):
         
-        sVertex = "";
+        str_vertex = "";
         
         for coordinate in vertex:
             
-            sCoord = str(coordinate)
+            str_coord = str(coordinate)
             
-            sVertex += sCoord + "\t"
+            str_vertex += str_coord + "\t"
         
-        return sVertex
+        return str_vertex
     
-    def  _get_debug_poligon(self, poligon):
+    def  _get_debug_polygon(self, polygon):
         
-        str_poligon = ""
+        str_polygon = ""
         
-        for index in poligon:
+        for index in polygon:
             
-            sIndex = str(index)
+            str_index = str(index)
             
-            str_poligon += sIndex + "\t"
+            str_polygon += str_index + "\t"
         
-        return str_poligon
+        return str_polygon
     
-    # auxiliare
+    # auxiliary
     
     def _read_file_number(self, number_type, file):
         

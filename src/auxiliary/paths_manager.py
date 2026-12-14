@@ -4,9 +4,9 @@ class PathsManager:
     
     def __init__(self, is_debug=False):
         
-        actual_folder = os.path.dirname(__file__)
+        current_folder = os.path.dirname(__file__)
         
-        self._src_folder = os.path.dirname(actual_folder)
+        self._src_folder = os.path.dirname(current_folder)
         
         self._project_root = os.path.dirname(self._src_folder)
         

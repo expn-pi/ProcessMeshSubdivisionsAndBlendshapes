@@ -1,6 +1,6 @@
 # Pending items
 
-Updated on 2026-12-10.
+Updated on 2026-12-14.
 
 ## Mesh formats
 
@@ -24,28 +24,40 @@ Very low priority. When the original has overlapping vertices and the destinatio
 
 ## Code
 
-### 5. Names with typos
+### 5. Missing input folders
 
-Rename, with the author's approval: `auxiliare` (`auxiliary`), `poligon` (`polygon`), which appears all over the code, and smaller ones, such as `leve` (`level`), `vertext` (`vertex`), `blenshapes` (`blendshapes`), `YEAT` (`YET`) and "Not founded!" ("Not found!").
+When the input folder does not exist, the three tools stop without processing anything, but in different ways: the transform creates the folder and warns that it is empty (see `Transform.md`), the converter shows a message of its own and the projection shows Python's error. It remains to decide whether the converter and the projection should also create the folder and give the same warning.
 
-### 6. Leftovers in the converter
+## Publication
 
-In `OBJFilesCompactor`, when a whole folder is converted, the call that converts each file is inside `if is_debug:`, and it works only because the flag is on. The `_convert_obj_files_to_cmf` method is a copy that converts the other way and is not used. And a leftover message ("Enter in right one?") is printed in the conversion from CMF to OBJ.
+The steps to make the repository public, in this order.
 
-### 7. `get_destiny_next_level_data`, unused
+### 6. License
 
-In `NextSubdivisionLevelIndicesGenerator`, this method uses attributes and methods that the class does not have, and nothing calls it. It seems to have been copied from another class.
+The `LICENSE` file, with the MIT license, as in ThisIsLogic, and with its exception in `.gitignore`. And a license section in the README, with no trademark notice.
 
-### 8. `FilesLevelMatcher.py`, an abandoned beginning
+### 7. Images
 
-It is a first, unfinished attempt, which matched the faces of one level with those of the next. Nothing uses this file, and the reason it was abandoned is not known. It remains to decide whether it goes away.
+In the `Images/` folder, as PNG files with a white background, each under 1 MB:
+- the main image, with the original at the highest level, the cut at the first level and the cut at the highest level, already with the detail;
+- some blend shapes of the result, side by side, in a still image;
+- a diagram of ZBrush's numbering, with a subdivided quad and the order of the new vertices and faces.
 
-### 9. The inches script
+### 8. Class diagram drawn by the author
 
-In `scale_and_rotate`, the input folder and the offset of 0.028 in Z are fixed in the code. `trimesh` is imported without being used and, since it is not installed in the project's environment, the script stops at that import. The modules import each other without the package path, so the script runs only from its own folder. It remains to decide whether it stays as it is, gets parameters or goes away.
+Drawn in Visual Paradigm and shown in the README before the Mermaid version, as in ThisIsLogic.
 
-## Documentation
+### 9. Example to run
 
-### 10. License
+The hammer and its shaft, which together take less than 1 MB and are already in the history, go into the repository. The meshes rule in `CLAUDE.md` gets this exception.
 
-If the repository becomes public, it needs a license.
+### 10. README
+
+- The tested versions and the conda command in the requirements.
+- The images, the `Images/` folder in the folder tree and the license section.
+- The link to PANTHEON on Google Play.
+- The description of the tools, which today appear only in the features list and in the instructions to run them, without saying what they are for.
+
+### 11. GitHub
+
+The description and the Topics in About, the main image as the Social preview and the repository pinned on the profile. Last, the visibility changed to public.

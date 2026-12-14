@@ -1,84 +1,52 @@
 from subdivision_levels_matching.aux_map_levels import AuxMapLevels
 
-from subdivision_levels_matching.next_level_poligon_generator \
-    import NextLevelPoligonGenerator
+from subdivision_levels_matching.next_level_polygon_generator \
+    import NextLevelPolygonGenerator
     
 from subdivision_levels_matching.obj_data_manager import ObjDataManager
 
 class NextSubdivisionLevelIndicesGenerator:
 
-    def __init__(self, actual_model_level):
+    def __init__(self, current_model_level):
         
         # initialize
 
-        self._actual_model_level = actual_model_level
+        self._current_model_level = current_model_level
 
         # vertex
 
-        self._actual_vertices = []
-        self._count_actual_vertices = 0
+        self._current_vertices = []
+        self._count_current_vertices = 0
         self._count_next_vertices = 0
 
         self._get_vertices_data()
 
         # faces
 
-        self._len_actual_poligons= 0
-        self._actual_poligons = []
+        self._len_current_polygons= 0
+        self._current_polygons = []
 
-        self._get_poligons_data()
+        self._get_polygons_data()
 
         # edges
 
-        self._edges = [None] * self._count_actual_vertices
+        self._edges = [None] * self._count_current_vertices
         
         # map levels
         
-        self._next_poligons_map = []
+        self._next_polygons_map = []
         
-        self._get_next_level_poligons()
-    
-    def get_destiny_next_level_data(self, origin_next_level_data):
-        
-        is_debug = False
-
-        destiny_next_level_data = ObjDataManager()
-        
-        destiny_next_poligons = \
-            self._destiny_next_indices.get_all_next_level_poligons()
-        
-        if is_debug:
-            
-            self._debug_poligons(destiny_next_poligons)
-        
-        #
-        
-        self._next_level_orign_vertices =\
-            origin_next_level_data.get_vertices()
-        
-        len_next_level_destiny_vertices = \
-            self._destiny_next_indices.get_len_next_level_destiny_vertices()
-            
-        self._next_level_destiny_vertices = \
-            [None] * len_next_level_destiny_vertices;
-            
-        self._get_poligons_vertices_positions()
-        
-        destiny_next_level_data.set_external_data(
-            self._next_level_destiny_vertices, destiny_next_poligons
-        )
-        
-        return destiny_next_level_data
+        self._get_next_level_polygons()
     
     def get_next_level_data(self):
         
         next_level_data = ObjDataManager()
         
-        next_level_poligons = self.get_all_next_level_poligons()
+        next_level_polygons = self.get_all_next_level_polygons()
         
         next_level_data.\
             set_basic_subdivision_level_data(
-                self._count_next_vertices, next_level_poligons
+                self._count_next_vertices, next_level_polygons
             )
         
         return next_level_data
@@ -87,64 +55,65 @@ class NextSubdivisionLevelIndicesGenerator:
         
         return self._count_next_vertices
             
-    def get_next_level_center_vertex_index(self, poligon_index):
+    def get_next_level_center_vertex_index(self, polygon_index):
         
-        next_poligon_map = self._next_poligons_map[poligon_index]
+        next_polygon_map = self._next_polygons_map[polygon_index]
         
-        return next_poligon_map.get_center_vertex_index()
+        return next_polygon_map.get_center_vertex_index()
     
-    def get_next_level_mid_points(self, poligon_index):
+    def get_next_level_mid_points(self, polygon_index):
         
-        next_poligon_map = self._next_poligons_map[poligon_index]
+        next_polygon_map = self._next_polygons_map[polygon_index]
         
-        return next_poligon_map.get_face_mid_points()
+        return next_polygon_map.get_face_mid_points()
     
-    def get_next_level_poligons(self, poligon_index):
+    def get_next_level_polygons(self, polygon_index):
         
-        next_poligon_map = self._next_poligons_map[poligon_index]
+        next_polygon_map = self._next_polygons_map[polygon_index]
         
-        return next_poligon_map.get_next_level_poligons()
+        return next_polygon_map.get_next_level_polygons()
     
-    def get_all_next_level_poligons(self):
+    def get_all_next_level_polygons(self):
         
-        all_next_level_poligons = []
+        all_next_level_polygons = []
         
-        for i in range(self._len_actual_poligons):
+        for i in range(self._len_current_polygons):
             
-            next_level_poligons = self.get_next_level_poligons(i)
+            next_level_polygons = self.get_next_level_polygons(i)
             
-            len_next_level_poligons = len(next_level_poligons)
+            len_next_level_polygons = len(next_level_polygons)
             
-            for j in range(len_next_level_poligons):
+            for j in range(len_next_level_polygons):
                 
-                poligon = next_level_poligons[j]
+                polygon = next_level_polygons[j]
                 
-                all_next_level_poligons.append(poligon)
+                all_next_level_polygons.append(polygon)
         
-        return all_next_level_poligons
+        return all_next_level_polygons
         
     # get vertices data
 
     def _get_vertices_data(self):
 
-        len_vertices = self._actual_model_level.get_len_vertices()
+        len_vertices = self._current_model_level.get_len_vertices()
         
-        self._count_actual_vertices = len_vertices
+        self._count_current_vertices = len_vertices
 
         self._count_next_vertices = len_vertices
         
 
     # get faces data
 
-    def _get_poligons_data(self):
+    def _get_polygons_data(self):
 
-        self._actual_poligons = self._actual_model_level.get_poligons()
+        self._current_polygons = \
+            self._current_model_level.get_polygons()
 
-        self._len_actual_poligons = len(self._actual_poligons)
+        self._len_current_polygons = len(self._current_polygons)
 
-    # get the next level poligons
+    # get the next level polygons
 
-    def _get_next_level_poligons(self):
+    def _get_next_level_polygons(self):
 
         is_debug = False
         is_details = False
@@ -153,17 +122,17 @@ class NextSubdivisionLevelIndicesGenerator:
             
             message = \
                 "\tNextSubdivisionLevelIndicesGenerator:\t" + \
-                "_get_next_level_poligons"
+                "_get_next_level_polygons"
             
             print(message)
 
-        for i in range(self._len_actual_poligons):
+        for i in range(self._len_current_polygons):
 
             if is_debug:
 
                 str_i = str(i)
 
-                message = "\t\tactual poligon:\t" + str_i
+                message = "\t\tcurrent polygon:\t" + str_i
                 
                 if is_details:
                     
@@ -171,30 +140,30 @@ class NextSubdivisionLevelIndicesGenerator:
 
                 print(message)
 
-            poligon = self._actual_poligons[i]
+            polygon = self._current_polygons[i]
 
-            len_face = len(poligon)
+            len_face = len(polygon)
 
-            poligon_edges = self._get_poligon_edges(len_face, poligon)
+            polygon_edges = self._get_polygon_edges(len_face, polygon)
 
             edge_mid_points = \
-                self._get_edges_midPoints(len_face, poligon_edges)
+                self._get_edges_mid_points(len_face, polygon_edges)
             
             center_vertex = self._get_next_valid_vertex_index()
             
-            next_level_poligon =\
-                NextLevelPoligonGenerator(
-                    center_vertex, poligon_edges,
+            next_level_polygon =\
+                NextLevelPolygonGenerator(
+                    center_vertex, polygon_edges,
                     edge_mid_points, is_debug
                 )
             
-            self._next_poligons_map.append(next_level_poligon)
+            self._next_polygons_map.append(next_level_polygon)
         
         if is_details:
             print("")
 
-    #   get the edges of the poligon
-    def _get_poligon_edges(self, len_face, face):
+    #   get the edges of the polygon
+    def _get_polygon_edges(self, len_face, face):
 
         is_debug = False
 
@@ -237,7 +206,7 @@ class NextSubdivisionLevelIndicesGenerator:
         return face_edges
     
     #   get the mid points of the edges
-    def _get_edges_midPoints(self, len_face, faces_edges):
+    def _get_edges_mid_points(self, len_face, faces_edges):
         
         is_debug = False
         
@@ -245,7 +214,7 @@ class NextSubdivisionLevelIndicesGenerator:
         
         if is_debug:
             
-            print("_get_edges_midPoints")
+            print("_get_edges_mid_points")
             
         for i in range(len_face):
                 
@@ -281,9 +250,9 @@ class NextSubdivisionLevelIndicesGenerator:
 
         edge_root = self._edges[vertex_0]
 
-        isRootNone = edge_root is None
+        is_root_none = edge_root is None
 
-        if isRootNone:
+        if is_root_none:
             
             return \
                 self._create_vertex_edge_mid_point(\
@@ -291,9 +260,9 @@ class NextSubdivisionLevelIndicesGenerator:
                 )
 
         else:
-            isContainsChild = vertex_1 in edge_root
+            is_contains_child = vertex_1 in edge_root
 
-            if isContainsChild:
+            if is_contains_child:
 
                 return edge_root[vertex_1]
 
@@ -303,7 +272,7 @@ class NextSubdivisionLevelIndicesGenerator:
                         edge_root, vertex_0, vertex_1
                     )
 
-    #           init a dictionar for the fist vertex index 
+    #           init a dictionary for the first vertex index 
     #               and assign the second vertex index as the key
     #                   for their midpoint index
     def _create_vertex_edge_mid_point(self, vertex_0, vertex_1):

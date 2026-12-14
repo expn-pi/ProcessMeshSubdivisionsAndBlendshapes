@@ -1,4 +1,4 @@
-from auxiliare.obj_files_compactor import OBJFilesCompactor
+from auxiliary.obj_files_compactor import OBJFilesCompactor
 
 
 compactor = OBJFilesCompactor()
