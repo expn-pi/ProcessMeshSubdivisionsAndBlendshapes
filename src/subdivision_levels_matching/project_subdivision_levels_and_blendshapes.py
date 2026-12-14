@@ -265,7 +265,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         #   get vertices map
         
-        verticesMapExtractor =\
+        vertices_map_extractor =\
             SubdivisionLevelVerticesMapExtractor(
                 self._origin_next_indices,
                 self._destiny_next_indices,
@@ -273,7 +273,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
             )
         
         next_level_vertices_map = \
-            verticesMapExtractor.\
+            vertices_map_extractor.\
                 get_destiny_next_level_vertices_map()
 
         # Prepare for next iteration

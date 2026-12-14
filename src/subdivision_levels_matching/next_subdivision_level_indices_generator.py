@@ -147,7 +147,7 @@ class NextSubdivisionLevelIndicesGenerator:
             polygon_edges = self._get_polygon_edges(len_face, polygon)
 
             edge_mid_points = \
-                self._get_edges_midPoints(len_face, polygon_edges)
+                self._get_edges_mid_points(len_face, polygon_edges)
             
             center_vertex = self._get_next_valid_vertex_index()
             
@@ -206,7 +206,7 @@ class NextSubdivisionLevelIndicesGenerator:
         return face_edges
     
     #   get the mid points of the edges
-    def _get_edges_midPoints(self, len_face, faces_edges):
+    def _get_edges_mid_points(self, len_face, faces_edges):
         
         is_debug = False
         
@@ -214,7 +214,7 @@ class NextSubdivisionLevelIndicesGenerator:
         
         if is_debug:
             
-            print("_get_edges_midPoints")
+            print("_get_edges_mid_points")
             
         for i in range(len_face):
                 
@@ -250,9 +250,9 @@ class NextSubdivisionLevelIndicesGenerator:
 
         edge_root = self._edges[vertex_0]
 
-        isRootNone = edge_root is None
+        is_root_none = edge_root is None
 
-        if isRootNone:
+        if is_root_none:
             
             return \
                 self._create_vertex_edge_mid_point(\
@@ -260,9 +260,9 @@ class NextSubdivisionLevelIndicesGenerator:
                 )
 
         else:
-            isContainsChild = vertex_1 in edge_root
+            is_contains_child = vertex_1 in edge_root
 
-            if isContainsChild:
+            if is_contains_child:
 
                 return edge_root[vertex_1]
 

@@ -191,15 +191,16 @@ class ObjDataManager:
                 
         if line.startswith('v '):
             
-            vertex = self._getVertex(line)
+            vertex = self._get_vertex(line)
             
             if is_debug:
                 
-                sCountVertices = str(self._len_vertices)
+                str_count_vertices = str(self._len_vertices)
                 
-                sVertex = self._get_debug_vertex(vertex)
+                str_vertex = self._get_debug_vertex(vertex)
                     
-                message = sCountVertices + "\t:\tvertice:\t" + sVertex
+                message = \
+                    str_count_vertices + "\t:\tvertex:\t" + str_vertex
                     
                 print(message)
                 
@@ -227,9 +228,9 @@ class ObjDataManager:
             
             self._len_polygons += 1
     
-    def _getVertex(self, line):
+    def _get_vertex(self, line):
         
-        isDebug = False
+        is_debug = False
         
         coordinates = []
         
@@ -237,15 +238,15 @@ class ObjDataManager:
         
         tokens_1 = tokens_0.split()
         
-        if isDebug:
+        if is_debug:
             
             print(tokens_0)
             
             print(tokens_1)
             
-        tokensToRead = tokens_1[1:]
+        tokens_to_read = tokens_1[1:]
         
-        for token in tokensToRead:
+        for token in tokens_to_read:
             
             coordinate = float(token)
             
@@ -255,7 +256,7 @@ class ObjDataManager:
         
     def _get_polygon(self, line):
         
-        isDebug = False
+        is_debug = False
         
         indices = []
         
@@ -263,19 +264,19 @@ class ObjDataManager:
         
         tokens_1 = tokens_0.split()
         
-        if isDebug:
+        if is_debug:
             
             print(tokens_0)
             
             print(tokens_1)
         
-        tokensToRead = tokens_1[1:]
+        tokens_to_read = tokens_1[1:]
         
-        for token in tokensToRead:
+        for token in tokens_to_read:
             
-            tokenSplit =  token.split('/')
+            token_split =  token.split('/')
             
-            str_vertex_index = tokenSplit[0]
+            str_vertex_index = token_split[0]
             
             vertex_file_index = int(str_vertex_index)
             
@@ -476,15 +477,15 @@ class ObjDataManager:
     
     def _get_debug_vertex(self, vertex):
         
-        sVertex = "";
+        str_vertex = "";
         
         for coordinate in vertex:
             
-            sCoord = str(coordinate)
+            str_coord = str(coordinate)
             
-            sVertex += sCoord + "\t"
+            str_vertex += str_coord + "\t"
         
-        return sVertex
+        return str_vertex
     
     def  _get_debug_polygon(self, polygon):
         
@@ -492,9 +493,9 @@ class ObjDataManager:
         
         for index in polygon:
             
-            sIndex = str(index)
+            str_index = str(index)
             
-            str_polygon += sIndex + "\t"
+            str_polygon += str_index + "\t"
         
         return str_polygon
     
