@@ -12,7 +12,7 @@ The projection takes three meshes: the original at the first subdivision level, 
 
 The two meshes are matched only on the first level, by the positions of the vertices. From there up, the projection follows the order in which ZBrush numbers the vertices and the faces at each subdivision, with no need to search positions on the high levels, which may have millions of vertices.
 
-The destination mesh may have fewer faces, vertices in another order (for example, after going through 3ds Max) and seams already closed.
+The destination mesh may have fewer faces, vertices in another order (for example, after going through another 3D program) and seams already closed.
 
 The meshes can be kept in CMF, a binary format of the project, about 3 times smaller than OBJ and faster to read. A converter takes the meshes from one format to the other.
 
@@ -21,7 +21,7 @@ The meshes can be kept in CMF, a binary format of the project, about 3 times sma
 | | |
 |---|---|
 | **Original** | A coverall with 1,028 faces on the first level and 1,052,672 on the sixth, plus 27 blend shapes |
-| **Destination mesh** | A cut of the coverall, with 724 of the 1,028 faces, exported from 3ds Max |
+| **Destination mesh** | A cut of the coverall, with 724 of the 1,028 faces |
 | **Result** | The cut on the sixth level, with 741,376 faces and the detail of the coverall, plus the 27 blend shapes |
 
 ## Features
@@ -30,7 +30,7 @@ The meshes can be kept in CMF, a binary format of the project, about 3 times sma
 - [x] Projection of all the blend shapes in a folder
 - [x] Destination meshes with fewer faces, vertices in another order and seams already closed
 - [x] Converter between OBJ and CMF, for one file or a whole folder
-- [x] Script that converts meshes from inches to meters
+- [x] Tool that scales, rotates and moves meshes without changing the numbering of their vertices, for one file or a whole folder
 - [x] Runs on Windows and Linux
 - [ ] OBJ and CMF in the main process
 - [ ] UVs
@@ -38,7 +38,7 @@ The meshes can be kept in CMF, a binary format of the project, about 3 times sma
 ## Built with
 
 - Python, with SciPy to search the vertices by position
-- Meshes exported from ZBrush and 3ds Max
+- Meshes exported from ZBrush
 
 ## Running
 
@@ -47,22 +47,30 @@ Requirements: Python 3 with SciPy.
 1. Clone the repository.
 2. Create the `files/` folder at the project root and put in it, as OBJ files, the original mesh at the first and at the highest subdivision levels, and the destination mesh at the first level.
 3. For the blend shapes, put their OBJ files in `files/<folder>/Origin`. The results go to `files/<folder>/Destiny`, which is created if it does not exist.
-4. In `src/projectFilesRoot.py`, set the file names, without the extension, and the name of the blend shapes folder.
-5. Run `src/projectFilesRoot.py`.
+4. In `src/project_files_root.py`, set the file names, without the extension, and the name of the blend shapes folder.
+5. Run `src/project_files_root.py`.
 
 To convert between OBJ and CMF, set and run `src/compact_files.py` the same way.
+
+To scale, rotate or move meshes without changing the numbering of their vertices, set and run `src/transform_files.py` the same way:
+- Set the scale, the rotation around Y, in degrees, and the offset, which are applied in this order. To change units, the script has the factors `inches_to_meters` and `meters_to_inches`.
+- Call `transform` for each file, by its name without the extension, or for a folder of `files/`, as in `Coverall/Origin/*`.
+- The results go, with the same names, to a `Transformed` subfolder of the folder of each file.
+- If the input folder does not exist, the script creates it and stops, warning that it is empty.
+- Use the same values for the levels and the blend shapes of a mesh, so that they stay compatible.
 
 ## Project structure
 
 ```
 src/                            code; the entry scripts run from here
-  projectFilesRoot.py           entry script of the projection
+  project_files_root.py         entry script of the projection
   compact_files.py              entry script of the OBJ-CMF conversion
+  transform_files.py            entry script of the transform
   fast_tests.py                 quick test of OBJ loading
   subdivision_levels_matching/  projection: levels, vertex maps, reading and writing
   match_3d_data/                matching of the first level
-  auxiliare/                    OBJ-CMF converter and file paths
-  scale_and_rotate/             inches-to-meters script
+  auxiliary/                    OBJ-CMF converter and file paths
+  transform/                    scale, rotation and offset of meshes, keeping the numbering
 Docs/                           design decisions by area
 files/                          meshes, out of Git, created by whoever uses the project
 ```
@@ -83,11 +91,11 @@ classDiagram
     ProjectSubdivisionLevelsAndBlendshapes ..> SubdivisionLevelVerticesMapExtractor
     ProjectSubdivisionLevelsAndBlendshapes ..> ProjectSubmeshToNextSubdivision
 
-    MatchObjData ..> ObjPoligonsMatching
+    MatchObjData ..> ObjPolygonsMatching
     MatchObjData ..> ObjDataManager
 
     NextSubdivisionLevelIndicesGenerator --> ObjDataManager
-    NextSubdivisionLevelIndicesGenerator --> NextLevelPoligonGenerator
+    NextSubdivisionLevelIndicesGenerator --> NextLevelPolygonGenerator
     NextSubdivisionLevelIndicesGenerator ..> AuxMapLevels
 
     SubdivisionLevelVerticesMapExtractor --> NextSubdivisionLevelIndicesGenerator
@@ -99,7 +107,8 @@ classDiagram
     OBJFilesCompactor --> PathsManager
     OBJFilesCompactor ..> ObjDataManager
 
-    ProcessObjFiles --> ObjFileProcessor
+    ObjFilesTransformer --> PathsManager
+    ObjFilesTransformer --> ObjVerticesTransformer
 ```
 
 ## Author

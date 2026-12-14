@@ -9,7 +9,7 @@ Starting point for Claude to work on this project. The details are in `Docs/`.
 - For now, the destination mesh must be a subset of the original: every vertex and every face of its first level must exist, in the same position, on the first level of the original. Within that, the order of the vertices and faces and which faces remain may change, and the destination mesh may come with seams already closed, where the original has overlapping vertices.
 - The first levels of the two meshes are matched by the positions of the vertices. From there up, the project follows the order in which ZBrush numbers the vertices and the faces at each subdivision, with no need to search positions.
 - It works only with quads, and it writes only the vertices and the faces: UVs, normals and materials are left out.
-- There are also a converter between OBJ and CMF, a compact binary format of this project, and a script that converts meshes from inches to meters.
+- There are also a converter between OBJ and CMF, a compact binary format of this project, and a tool that scales, rotates and moves meshes without changing the numbering of their vertices, so that the levels and the blend shapes stay compatible.
 - Whether this project's GitHub repository will become public is under evaluation. It keeps only what is essential: the code and the documentation. The meshes stay out of Git, in `files/`, at the project root, where the code looks for them.
 
 ## Glossary
@@ -24,7 +24,7 @@ Terms used in the conversations and in the documentation. In Portuguese, transla
 ## Working with the author (read first)
 
 - Reply in Brazilian Portuguese. Everything written to the project is in English: code, identifiers, comments, documentation, commit messages and any other text.
-- Use the English names of the tools' windows, panels and menus (PyCharm, TortoiseGit, GitHub, ZBrush, 3ds Max), never translated.
+- Use the English names of the tools' windows, panels and menus (PyCharm, TortoiseGit, GitHub, ZBrush), never translated.
 - Write plain Portuguese and avoid excessive anglicisms. Keep in English only names (classes, methods, panels) and well-established terms such as commit or push.
 - The author leads the conversation. Answer what was asked and do not propose next steps unless asked. Scope warnings (below) are the exception.
 - Explain and instruct in small steps, one at a time. Avoid long answers that cover many topics, and never fill the screen with instructions.
@@ -128,8 +128,8 @@ obj_destiny_last_level = \
 - Windows and PyCharm, with Python 3.14 in the `process_mesh_subdivisions_and_blendshapes` environment, from Miniconda, used directly as PyCharm's interpreter. It is kept reasonably up to date, like that of PANTHEONServer, the author's other Python project.
 - Packages are installed with conda, from the Anaconda Prompt, into the project's environment; the author avoids pip. When the dependencies change, Claude gives the conda command, after checking that the channel has the package for the project's Python.
 - Git through TortoiseGit, on `main`. Claude's work arrives as pull requests.
-- The meshes come from ZBrush and 3ds Max, in meters.
-- Tests are manual: the author sets the parameters in the entry scripts (`projectFilesRoot.py` and `compact_files.py`) and runs them from the IDE. There are no automated tests.
+- The meshes come from ZBrush and other 3D programs, in meters.
+- Tests are manual: the author sets the parameters in the entry scripts (`project_files_root.py`, `compact_files.py` and `transform_files.py`) and runs them from the IDE. There are no automated tests.
 - The external dependency is `scipy`.
 
 ## Documentation
@@ -140,6 +140,7 @@ Each area's decisions, with their reasons and the alternatives already rejected,
 |---|---|
 | `Docs/Projection.md` | Carrying the highest level and the blend shapes over to the destination mesh: the subdivision order of ZBrush, on which everything depends, the matching of the first level, the subset requirement, the overlapping vertices and the limitations |
 | `Docs/MeshFormats.md` | The OBJ and CMF formats: the role of each, what each keeps, and the decisions about normals and UVs |
+| `Docs/Transform.md` | The tool that scales, rotates and moves meshes: why it exists, what it keeps, the order of the operations, the input, the output and the limitations |
 | `Docs/Pending.md` | Known problems and tasks waiting to be done |
 
 ## Project layout
@@ -147,14 +148,15 @@ Each area's decisions, with their reasons and the alternatives already rejected,
 | Path | Content |
 |---|---|
 | `src/` | The code. The entry scripts run from here |
-| `src/projectFilesRoot.py` | Entry script of the projection of the highest level and the blend shapes, with its parameters |
+| `src/project_files_root.py` | Entry script of the projection of the highest level and the blend shapes, with its parameters |
 | `src/compact_files.py` | Entry script of the conversion between OBJ and CMF |
+| `src/transform_files.py` | Entry script of the transform, with its parameters |
 | `src/fast_tests.py` | Quick test of OBJ loading |
 | `src/subdivision_levels_matching/` | The projection: the indices of each subdivision level, the vertex maps and the reading and writing of the meshes |
 | `src/match_3d_data/` | The matching of the two meshes on the first level |
-| `src/auxiliare/` | The converter between OBJ and CMF, and the file paths |
-| `src/scale_and_rotate/` | The inches-to-meters script |
-| `files/` | The meshes, out of Git. The blend shapes go in `files/<folder>/Origin`, and the results in `files/<folder>/Destiny` |
+| `src/auxiliary/` | The converter between OBJ and CMF, and the file paths |
+| `src/transform/` | The tool that scales, rotates and moves meshes, without changing the numbering of their vertices |
+| `files/` | The meshes, out of Git. The blend shapes go in `files/<folder>/Origin`, and the results in `files/<folder>/Destiny`. The results of the transform go to a `Transformed` subfolder of the folder of each file |
 | `Docs/` | Each area's decisions (see Documentation) |
 | `README.md` | The project's overview, its page on GitHub |
 

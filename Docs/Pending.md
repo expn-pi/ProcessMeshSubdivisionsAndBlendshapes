@@ -1,6 +1,6 @@
 # Pending items
 
-Updated on 2026-12-10.
+Updated on 2026-12-14.
 
 ## Mesh formats
 
@@ -24,28 +24,16 @@ Very low priority. When the original has overlapping vertices and the destinatio
 
 ## Code
 
-### 5. Names with typos
+### 5. Missing input folders
 
-Rename, with the author's approval: `auxiliare` (`auxiliary`), `poligon` (`polygon`), which appears all over the code, and smaller ones, such as `leve` (`level`), `vertext` (`vertex`), `blenshapes` (`blendshapes`), `YEAT` (`YET`) and "Not founded!" ("Not found!").
-
-### 6. Leftovers in the converter
-
-In `OBJFilesCompactor`, when a whole folder is converted, the call that converts each file is inside `if is_debug:`, and it works only because the flag is on. The `_convert_obj_files_to_cmf` method is a copy that converts the other way and is not used. And a leftover message ("Enter in right one?") is printed in the conversion from CMF to OBJ.
-
-### 7. `get_destiny_next_level_data`, unused
-
-In `NextSubdivisionLevelIndicesGenerator`, this method uses attributes and methods that the class does not have, and nothing calls it. It seems to have been copied from another class.
-
-### 8. `FilesLevelMatcher.py`, an abandoned beginning
-
-It is a first, unfinished attempt, which matched the faces of one level with those of the next. Nothing uses this file, and the reason it was abandoned is not known. It remains to decide whether it goes away.
-
-### 9. The inches script
-
-In `scale_and_rotate`, the input folder and the offset of 0.028 in Z are fixed in the code. `trimesh` is imported without being used and, since it is not installed in the project's environment, the script stops at that import. The modules import each other without the package path, so the script runs only from its own folder. It remains to decide whether it stays as it is, gets parameters or goes away.
+When the input folder does not exist, the three tools stop without processing anything, but in different ways: the transform creates the folder and warns that it is empty (see `Transform.md`), the converter shows a message of its own and the projection shows Python's error. It remains to decide whether the converter and the projection should also create the folder and give the same warning.
 
 ## Documentation
 
-### 10. License
+### 6. License
 
 If the repository becomes public, it needs a license.
+
+### 7. The tools in the README
+
+The README presents the projection, and the converter and the transform appear only in the features and in the instructions to run them, without saying what they are for. It remains to study how to describe them, perhaps in a section of their own.
