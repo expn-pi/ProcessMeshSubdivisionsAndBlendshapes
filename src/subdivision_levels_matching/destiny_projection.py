@@ -112,7 +112,7 @@ class DestinyProjector:
 
                 message = \
                     "DestinyProjector\t" + \
-                    "_get_destiny_vertices:\t" + \
+                    "_get_destiny_vertex:\t" + \
                     "\t(\t" + str_vertex_sum + "\t)" + \
                     "\t(\t" + str_vertex + "\t)"
 

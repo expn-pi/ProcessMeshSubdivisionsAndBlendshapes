@@ -146,7 +146,7 @@ class ObjDataManager:
             str_polygon_index = str(polygon_index)
             
             message = \
-                "_get_vertices_positions_map:\t" +\
+                "get_polygon_vertices_positions_map:\t" +\
                     str_polygon_index
                 
             print(message)
