@@ -40,7 +40,7 @@ class DestinyProjector:
             str_len_vertices_map = str(len_vertices_map)
             
             message =\
-                "ProjectSubmeshToNextSubdivision:\t" +\
+                "DestinyProjector:\t" +\
                 "_get_destiny_vertices:\t" + str_len_vertices_map
                 
             print(message)
@@ -111,7 +111,7 @@ class DestinyProjector:
                 str_vertex = self._get_debug_vertex(vertex)
 
                 message = \
-                    "ProjectSubmeshToNextSubdivision\t" + \
+                    "DestinyProjector\t" + \
                     "_get_destiny_vertices:\t" + \
                     "\t(\t" + str_vertex_sum + "\t)" + \
                     "\t(\t" + str_vertex + "\t)"
@@ -136,7 +136,7 @@ class DestinyProjector:
             str_vertex_sum = self._get_debug_vertex(vertex_sum)
             
             message = \
-                "ProjectSubmeshToNextSubdivision\t" + \
+                "DestinyProjector\t" + \
                 "_get_vertices_sum:\t" + \
                 str_len_origin_vertex_indices + \
                 "\t(\t" + str_vertex_sum + "\t)"

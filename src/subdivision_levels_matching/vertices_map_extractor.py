@@ -111,7 +111,7 @@ class VerticesMapExtractor:
             str_len_mapped_polygons = str(len_mapped_polygons)
             
             message = \
-                "SubdivisionLevelVerticesMapExtractor:\t" + \
+                "VerticesMapExtractor:\t" + \
                 "_get_polygons_vertices_map:\t" + \
                 str_len_mapped_polygons + "\n"
                 
