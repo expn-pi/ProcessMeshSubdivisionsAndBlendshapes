@@ -45,10 +45,12 @@ The meshes can be kept in CMF, a binary format of the project, about 3 times sma
 Requirements: Python 3 with SciPy.
 
 1. Clone the repository.
-2. Create the `files/` folder at the project root and put in it, as OBJ files, the original mesh at the first and at the highest subdivision levels, and the destination mesh at the first level.
+2. Put in the `files/` folder, at the project root, as OBJ files, the original mesh at the first and at the highest subdivision levels, and the destination mesh at the first level.
 3. For the blend shapes, put their OBJ files in `files/<folder>/Origin`. The results go to `files/<folder>/Destiny`, which is created if it does not exist.
 4. In `src/project_files_root.py`, set the file names, without the extension, and the name of the blend shapes folder.
 5. Run `src/project_files_root.py`.
+
+To run the example that comes in `files/`, the hammer and its shaft, make `src/project_files_root.py` call `set_origin_subdivisions_files("Hammer_SD-01", "Hammer_SD-04")` and `run("HammerShaft_SD_1", "HammerShaft_SD_4")`, with no blend shapes folder. The result, `files/HammerShaft_SD_4.obj`, is the shaft at the fourth level, with the detail of the hammer.
 
 To convert between OBJ and CMF, set and run `src/compact_files.py` the same way.
 
@@ -72,7 +74,7 @@ src/                            code; the entry scripts run from here
   auxiliary/                    OBJ-CMF converter and file paths
   transform/                    scale, rotation and offset of meshes, keeping the numbering
 Docs/                           design decisions by area
-files/                          meshes, out of Git, created by whoever uses the project
+files/                          meshes, out of Git, except the example: the hammer and its shaft
 ```
 
 ## Class diagram
@@ -110,6 +112,10 @@ classDiagram
     ObjFilesTransformer --> PathsManager
     ObjFilesTransformer --> ObjVerticesTransformer
 ```
+
+## License
+
+This project is licensed under the MIT License; see [LICENSE](LICENSE) for details.
 
 ## Author
 
