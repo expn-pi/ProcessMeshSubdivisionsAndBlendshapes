@@ -1,6 +1,6 @@
 # Pending items
 
-Updated on 2026-12-14.
+Updated on 2026-12-15.
 
 ## Mesh formats
 
@@ -32,32 +32,24 @@ When the input folder does not exist, the three tools stop without processing an
 
 The steps to make the repository public, in this order.
 
-### 6. License
-
-The `LICENSE` file, with the MIT license, as in ThisIsLogic, and with its exception in `.gitignore`. And a license section in the README, with no trademark notice.
-
-### 7. Images
+### 6. Images
 
 In the `Images/` folder, as PNG files with a white background, each under 1 MB:
 - the main image, with the original at the highest level, the cut at the first level and the cut at the highest level, already with the detail;
 - some blend shapes of the result, side by side, in a still image;
 - a diagram of ZBrush's numbering, with a subdivided quad and the order of the new vertices and faces.
 
-### 8. Class diagram drawn by the author
+### 7. Class diagram drawn by the author
 
 Drawn in Visual Paradigm and shown in the README before the Mermaid version, as in ThisIsLogic.
 
-### 9. Example to run
-
-The hammer and its shaft, which together take less than 1 MB and are already in the history, go into the repository. The meshes rule in `CLAUDE.md` gets this exception.
-
-### 10. README
+### 8. README
 
 - The tested versions and the conda command in the requirements.
-- The images, the `Images/` folder in the folder tree and the license section.
+- The images and the `Images/` folder in the folder tree.
 - The link to PANTHEON on Google Play.
 - The description of the tools, which today appear only in the features list and in the instructions to run them, without saying what they are for.
 
-### 11. GitHub
+### 9. GitHub
 
 The description and the Topics in About, the main image as the Social preview and the repository pinned on the profile. Last, the visibility changed to public.

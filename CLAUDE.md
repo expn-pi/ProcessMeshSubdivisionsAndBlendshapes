@@ -10,7 +10,7 @@ Starting point for Claude to work on this project. The details are in `Docs/`.
 - The first levels of the two meshes are matched by the positions of the vertices. From there up, the project follows the order in which ZBrush numbers the vertices and the faces at each subdivision, with no need to search positions.
 - It works only with quads, and it writes only the vertices and the faces: UVs, normals and materials are left out.
 - There are also a converter between OBJ and CMF, a compact binary format of this project, and a tool that scales, rotates and moves meshes without changing the numbering of their vertices, so that the levels and the blend shapes stay compatible.
-- Whether this project's GitHub repository will become public is under evaluation. It keeps only what is essential: the code and the documentation. The meshes stay out of Git, in `files/`, at the project root, where the code looks for them.
+- This project's GitHub repository is being prepared to become public, following the steps in the Publication section of `Docs/Pending.md`. It keeps only what is essential: the code, the documentation, the license and an example to run. The other meshes stay out of Git, in `files/`, at the project root, where the code looks for them.
 
 ## Glossary
 
@@ -50,7 +50,7 @@ Terms used in the conversations and in the documentation. In Portuguese, transla
 - The author merges with Squash and merge, so each pull request becomes a single commit on `main`, whose message is the pull request title and description, a repository setting. Then he brings the result to his folder with a Pull in TortoiseGit.
 - In Claude's sessions, GitHub answers only its REST API: `gh auth status` reports the token as invalid, and `gh pr create`, which uses GraphQL, fails. Pull requests are opened, read and updated through `gh api repos/<owner>/<repo>/pulls`.
 - `.gitignore` ignores everything except the folders and the `.py` files. Any other essential file is added as an exception, by name or by folder, in the same commit that creates it.
-- The meshes stay out of the repository, test meshes included, unless the author asks otherwise.
+- The meshes stay out of the repository, test meshes included, unless the author asks otherwise. The exception is the example to run: the hammer, at the first and the fourth levels, and its shaft, at the first level, in `files/`.
 - Warn the author before any file of 1 MB or more goes into a commit. The repository must stay small, and a file that went into a commit only leaves the history if the history is rewritten.
 
 ## Commit messages
@@ -156,7 +156,7 @@ Each area's decisions, with their reasons and the alternatives already rejected,
 | `src/match_3d_data/` | The matching of the two meshes on the first level |
 | `src/auxiliary/` | The converter between OBJ and CMF, and the file paths |
 | `src/transform/` | The tool that scales, rotates and moves meshes, without changing the numbering of their vertices |
-| `files/` | The meshes, out of Git. The blend shapes go in `files/<folder>/Origin`, and the results in `files/<folder>/Destiny`. The results of the transform go to a `Transformed` subfolder of the folder of each file |
+| `files/` | The meshes, out of Git, except the example to run. The blend shapes go in `files/<folder>/Origin`, and the results in `files/<folder>/Destiny`. The results of the transform go to a `Transformed` subfolder of the folder of each file |
 | `Docs/` | Each area's decisions (see Documentation) |
 | `README.md` | The project's overview, its page on GitHub |
 
@@ -170,4 +170,4 @@ For the classes in each folder, read the code.
 - The documentation records what is being done and why; it is not a diary. Tests and results go in only as far as they help to understand the task.
 - What the code shows (class roles, members, call order) is described neither here nor in `Docs/`: read the code.
 - When a decision changes, rewrite or remove the text it replaces instead of adding to it.
-- The repository may become public: keep personal matters out of this file and `Docs/`.
+- The repository will become public: keep personal matters out of this file and `Docs/`.
