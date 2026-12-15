@@ -66,8 +66,9 @@ class ObjDataManager:
         
         self._len_polygons = len(polygons)
     
-    def set_basic_subdivision_level_data(self, len_vertices, polygons):
-        
+    def set_basic_subdivision_level_data(
+        self, len_vertices, polygons
+    ):
         is_debug = False
         
         if is_debug:
@@ -75,7 +76,8 @@ class ObjDataManager:
             str_len_vertices = str(len_vertices)
             
             message = \
-                "ObjDataManager:\tset_basic_subdivision_level_data:\t" + \
+                "ObjDataManager:" +\
+                "\tset_basic_subdivision_level_data:\t" + \
                 str_len_vertices
                 
             print(message)
@@ -113,8 +115,9 @@ class ObjDataManager:
             str_len_vertices = str(self._len_vertices)
             
             message =\
-                "ObjDataManager:\tindex_polygons_by_vertices\t" + \
-                str_len_vertices
+                "ObjDataManager:\t" +\
+                    "index_polygons_by_vertices\t" + \
+                        str_len_vertices
                 
             print(message)
             
@@ -143,7 +146,8 @@ class ObjDataManager:
             str_polygon_index = str(polygon_index)
             
             message = \
-                "_get_vertices_positions_map:\t" + str_polygon_index
+                "_get_vertices_positions_map:\t" +\
+                    str_polygon_index
                 
             print(message)
         
@@ -200,7 +204,8 @@ class ObjDataManager:
                 str_vertex = self._get_debug_vertex(vertex)
                     
                 message = \
-                    str_count_vertices + "\t:\tvertex:\t" + str_vertex
+                    str_count_vertices +\
+                        "\t:\tvertex:\t" + str_vertex
                     
                 print(message)
                 
@@ -290,7 +295,8 @@ class ObjDataManager:
         
         self._vertices = []
         
-        self._len_vertices = self._read_file_number('i', file)
+        self._len_vertices =\
+            self._read_file_number('i', file)
         
         for i in range(self._len_vertices):
             
@@ -298,7 +304,8 @@ class ObjDataManager:
             
             for j in range(3):
                 
-                coordinate = self._read_file_number('f', file)
+                coordinate =\
+                    self._read_file_number('f', file)
                 
                 vertex.append(coordinate)
             
@@ -308,17 +315,20 @@ class ObjDataManager:
         
         self._polygons = []
         
-        self._len_polygons =  self._read_file_number('i', file)
+        self._len_polygons =\
+            self._read_file_number('i', file)
         
         for i in range(self._len_polygons):
             
-            len_polygon = self._read_file_number('i', file)
+            len_polygon =\
+                self._read_file_number('i', file)
             
             polygon =[]
             
             for i in range(len_polygon):
                 
-                vertex_index = self._read_file_number('i', file)
+                vertex_index =\
+                    self._read_file_number('i', file)
                 
                 polygon.append(vertex_index)
             
@@ -366,7 +376,8 @@ class ObjDataManager:
     
     def _save_binary_vertices(self, file):
         
-        sp_len_vertices = struct.pack('i', self._len_vertices)
+        sp_len_vertices =\
+            struct.pack('i', self._len_vertices)
         
         file.write(sp_len_vertices)
 
@@ -378,13 +389,15 @@ class ObjDataManager:
                 
                 coordinate = vertex[j]
                 
-                sp_coordinate = struct.pack('f', coordinate)
+                sp_coordinate =\
+                    struct.pack('f', coordinate)
                 
                 file.write(sp_coordinate)
             
     def _save_binary_polygons(self, file):
         
-        sp_len_polygons = struct.pack('i', self._len_polygons)
+        sp_len_polygons =\
+            struct.pack('i', self._len_polygons)
         
         file.write(sp_len_polygons)
         
@@ -402,7 +415,8 @@ class ObjDataManager:
         
                 vertex_index = polygon[j]
                 
-                sp_vertex_index = struct.pack('i', vertex_index)
+                sp_vertex_index =\
+                    struct.pack('i', vertex_index)
                 
                 file.write(sp_vertex_index)
     # index the data
@@ -415,7 +429,9 @@ class ObjDataManager:
             
             self._polygons_by_vertices.append(polygons_index_set)
     
-    def _index_polygon_by_vertices(self, polygon_index):
+    def _index_polygon_by_vertices(
+        self, polygon_index
+    ):
         
         is_debug = False
         
@@ -428,7 +444,8 @@ class ObjDataManager:
             str_polygon_index = str(polygon_index)
             
             message = \
-                "\t\t_index_polygon_by_vertices:\t" + str_polygon_index
+                "\t\t_index_polygon_by_vertices:\t" +\
+                str_polygon_index
             
             print(message)
 
@@ -455,7 +472,9 @@ class ObjDataManager:
 
     # NOT IN USE YET
 
-    def _get_polygon_vertex_position(self, vertex_index_to_find, polygon):
+    def _get_polygon_vertex_position(
+        self, vertex_index_to_find, polygon
+    ):
         
         len_polygon = len(polygon)
         
@@ -469,7 +488,8 @@ class ObjDataManager:
                 
                 return i
         
-        message = "Vertex index not found! Is really the same polygon?"
+        message =\
+            "Vertex index not found! Is really the same polygon?"
         
         raise Exception(message)
         
@@ -508,8 +528,3 @@ class ObjDataManager:
         packed_number = struct.unpack(number_type, sp_number)
         
         return packed_number[0]
-    
-    
-            
-        
-            

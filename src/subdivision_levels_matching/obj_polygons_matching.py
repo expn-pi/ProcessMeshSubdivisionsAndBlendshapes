@@ -12,7 +12,8 @@ class ObjPolygonsMatching:
         
         (polygon_index, polygon_vertices) =  \
             self._search_all_possible_polygons(
-                0, len_vertices, mapped_vertices_polygon, possible_polygon
+                0, len_vertices,
+                mapped_vertices_polygon, possible_polygon
             )
 
         is_valid = polygon_index != -1

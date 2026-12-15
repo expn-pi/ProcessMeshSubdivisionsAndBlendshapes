@@ -28,9 +28,8 @@ class MatchObjData:
         
         self._all_vertices_indices_map =  None
         
-    def map_data(
-        self, origin_obj, destiny_obj
-    ):
+    def map_data(self, origin_obj, destiny_obj):
+
         is_debug = False
         
         # map vertices
@@ -174,51 +173,58 @@ class MatchObjData:
                 message = "\tpolygon destiny:\t" + str_i
 
                 print(message)
-            
-            # get the mapped vertices polygon
-            #   witch is each possible vertices conversion,
-            #   for a polygon
-            
-            mapped_vertices_polygon = \
-                self._get_mapped_destiny_polygon_vertices(
-                    destiny_polygon
+
+            self._map_polygon(
+                destiny_polygon, obj_polygons_matching, origin_obj
+            )
+
+    def _map_polygon(
+        self, destiny_polygon, obj_polygons_matching, origin_obj
+    ):
+
+        is_debug = False
+
+        # get the mapped vertices polygon
+        #   witch is each possible vertices conversion,
+        #   for a polygon
+
+        mapped_vertices_polygon = \
+            self._get_mapped_destiny_polygon_vertices(
+                destiny_polygon
+            )
+
+        # get a polygon index and the "polygon vertices"
+        #   the first is a index of a origin polygon
+        #   the second is the
+
+        (polygon_index, polygon_vertices) = \
+            obj_polygons_matching.\
+                get_polygon_index(mapped_vertices_polygon)
+
+        origin_polygon_map = \
+            origin_obj.\
+                get_polygon_vertices_positions_map(
+                    polygon_index, polygon_vertices
                 )
-            
-            # get a polygon index and the "polygon vertices"
-            #   the first is a index of a origin polygon
-            #   the second is the
-            
-            (polygon_index, polygon_vertices) = \
-                obj_polygons_matching.\
-                    get_polygon_index(mapped_vertices_polygon)
-            
-            origin_polygon_map = \
-                origin_obj.\
-                    get_polygon_vertices_positions_map(
-                        polygon_index, polygon_vertices
-                    )
-                    
-            mapped_polygon_indices = {
-                'index': polygon_index, 'map': origin_polygon_map
-            }
 
-            if is_debug:
-                
-                str_origin_polygon_map = \
-                    self._get_str_polygon_map(
-                        mapped_polygon_indices
-                    )
-                
-                message = \
-                    "\t\tpolygon origin:\t" +\
-                    str_origin_polygon_map
+        mapped_polygon_indices = {
+            'index': polygon_index, 'map': origin_polygon_map
+        }
 
-                print(message)
-            
-            self._mapped_polygons_indices.\
-                append(mapped_polygon_indices)
-            
-            self._len_mapped_polygons_indices += 1
+        if is_debug:
+
+            str_origin_polygon_map = \
+                self._get_str_polygon_map(mapped_polygon_indices)
+
+            message = \
+                "\t\tpolygon origin:\t" + str_origin_polygon_map
+
+            print(message)
+
+        self._mapped_polygons_indices.\
+            append(mapped_polygon_indices)
+
+        self._len_mapped_polygons_indices += 1
 
     def _get_str_polygon_map(self, polygon_map):
         
@@ -240,7 +246,8 @@ class MatchObjData:
                 
                 str_polygon_map += "\t" + str_vertex_index
         else:
-            str_polygon_map + "\tNone"
+
+            str_polygon_map += "\tNone"
             
         return str_polygon_map
         

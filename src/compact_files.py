@@ -1,7 +1,7 @@
-from auxiliary.obj_files_compactor import OBJFilesCompactor
+from auxiliary.obj_files_compactor import ObjFilesCompactor
 
 
-compactor = OBJFilesCompactor()
+compactor = ObjFilesCompactor()
 
 # compactor.obj_to_cmf("Coverall/Destiny/*")
 

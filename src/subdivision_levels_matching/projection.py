@@ -1,20 +1,16 @@
-from match_3d_data.match_obj_data\
-    import MatchObjData
-
-from subdivision_levels_matching.obj_data_manager\
-    import ObjDataManager
+from match_3d_data.match_obj_data import MatchObjData
 
 from subdivision_levels_matching.\
-    next_subdivision_level_indices_generator\
-        import NextSubdivisionLevelIndicesGenerator
+    obj_data_manager import ObjDataManager
     
 from subdivision_levels_matching.\
-    project_submesh_to_next_subdivision\
-        import ProjectSubmeshToNextSubdivision
+    destiny_projection import DestinyProjector
     
 from subdivision_levels_matching.\
-    subdivision_level_vertices_map_extractor\
-        import SubdivisionLevelVerticesMapExtractor
+    vertices_map_extractor import VerticesMapExtractor
+
+from subdivision_levels_matching.\
+    next_level_indices_generator import NextLevelIndicesGenerator
 
 import math
     
@@ -22,7 +18,7 @@ import glob
 
 import os
     
-class ProjectSubdivisionLevelsAndBlendshapes:
+class Projection:
     
     def __init__(self, project_root, blend_shapes_folder=None):
         
@@ -253,20 +249,20 @@ class ProjectSubdivisionLevelsAndBlendshapes:
         
         #   do it for origin file
         self._origin_next_indices =\
-            NextSubdivisionLevelIndicesGenerator(
+            NextLevelIndicesGenerator(
                 self._obj_origin_current_level
             )
 
         #   do it for destiny file
         self._destiny_next_indices =\
-            NextSubdivisionLevelIndicesGenerator(
+            NextLevelIndicesGenerator(
                 self._obj_destiny_current_level
             )
         
         #   get vertices map
         
         vertices_map_extractor =\
-            SubdivisionLevelVerticesMapExtractor(
+            VerticesMapExtractor(
                 self._origin_next_indices,
                 self._destiny_next_indices,
                 self._match_obj_data
@@ -304,7 +300,7 @@ class ProjectSubdivisionLevelsAndBlendshapes:
             # return result
             
             return \
-                ProjectSubmeshToNextSubdivision(
+                DestinyProjector(
                     next_level_vertices_map,
                     self._destiny_next_indices
                 )

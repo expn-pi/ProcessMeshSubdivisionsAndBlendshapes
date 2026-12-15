@@ -1,6 +1,7 @@
-from subdivision_levels_matching.obj_data_manager import ObjDataManager
+from subdivision_levels_matching.obj_data_manager\
+    import ObjDataManager
 
-class ProjectSubmeshToNextSubdivision:
+class DestinyProjector:
     
     def __init__(self, vertices_map, destiny_indices):
         
@@ -47,66 +48,78 @@ class ProjectSubmeshToNextSubdivision:
         for i in range(len_vertices_map):
             
             origin_vertex_indices = self._vertices_map[i]
-            
-            if is_debug:
-                
-                str_i = str(i)
-                
-                message = "\t" + str_i + "\t-"
-                
-                for origin_index in origin_vertex_indices:
-                    
-                    str_origin_index = str(origin_index)
-                    
-                    message += "\t" + str_origin_index
-                    
-                print(message)
-            
-            vertex = None
-            
-            len_origin_vertex_indices =\
-                len(origin_vertex_indices)
-            
-            is_one = len_origin_vertex_indices == 1
-            
-            if is_one:
-                
-                origin_vertex_index_0 = origin_vertex_indices[0]
-                
-                vertex = origin_vertices[origin_vertex_index_0]
-            
-            else:
-                
-                vertex_sum = \
-                    self._get_vertices_sum(
-                        len_origin_vertex_indices,
-                        origin_vertex_indices, origin_vertices
-                    )
-                
-                vertex = \
-                    self._divide_vertex_sum(
-                        len_origin_vertex_indices, vertex_sum
-                    )
-                
-                if is_debug:
 
-                    str_vertex_sum =\
-                        self._get_debug_vertex(vertex_sum)
-                    
-                    str_vertex = self._get_debug_vertex(vertex)
-                    
-                    message = \
-                        "ProjectSubmeshToNextSubdivision\t" + \
-                        "_get_destiny_vertices:\t" + \
-                        "\t(\t" + str_vertex_sum + "\t)" + \
-                        "\t(\t" + str_vertex + "\t)"
-                        
-                    print(message)
-                
+            if is_debug:
+
+                str_i = str(i)
+
+                message = "\t" + str_i + "\t-"
+
+                for origin_index in origin_vertex_indices:
+                    str_origin_index = str(origin_index)
+
+                    message += "\t" + str_origin_index
+
+                print(message)
+
+            vertex =\
+                self._get_destiny_vertex(
+                    origin_vertices, origin_vertex_indices
+                )
+
             destiny_vertices.append(vertex)
-        
+
         return destiny_vertices
-    
+
+    def _get_destiny_vertex(
+        self, origin_vertices, origin_vertex_indices
+    ):
+
+        is_debug = False
+
+        vertex = None
+
+        len_origin_vertex_indices =\
+            len(origin_vertex_indices)
+
+        is_one = len_origin_vertex_indices == 1
+
+        if is_one:
+
+            origin_vertex_index_0 = origin_vertex_indices[0]
+
+            vertex = origin_vertices[origin_vertex_index_0]
+
+        else:
+
+            vertex_sum = \
+                self._get_vertices_sum(
+                    len_origin_vertex_indices,
+                    origin_vertex_indices, origin_vertices
+                )
+
+            vertex = \
+                self._divide_vertex_sum(
+                    len_origin_vertex_indices, vertex_sum
+                )
+
+            if is_debug:
+
+                str_vertex_sum =\
+                    self._get_debug_vertex(vertex_sum)
+
+                str_vertex = self._get_debug_vertex(vertex)
+
+                message = \
+                    "ProjectSubmeshToNextSubdivision\t" + \
+                    "_get_destiny_vertices:\t" + \
+                    "\t(\t" + str_vertex_sum + "\t)" + \
+                    "\t(\t" + str_vertex + "\t)"
+
+                print(message)
+
+        return vertex
+
     def _get_vertices_sum(
         self, len_origin_vertex_indices,
         origin_vertex_indices, origin_vertices

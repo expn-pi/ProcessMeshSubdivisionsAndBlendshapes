@@ -1,11 +1,13 @@
-from subdivision_levels_matching.aux_map_levels import AuxMapLevels
+from subdivision_levels_matching.aux_map_levels\
+    import AuxMapLevels
+
+from subdivision_levels_matching.obj_data_manager\
+    import ObjDataManager
 
 from subdivision_levels_matching.next_level_polygon_generator \
     import NextLevelPolygonGenerator
-    
-from subdivision_levels_matching.obj_data_manager import ObjDataManager
 
-class NextSubdivisionLevelIndicesGenerator:
+class NextLevelIndicesGenerator:
 
     def __init__(self, current_model_level):
         
@@ -51,25 +53,31 @@ class NextSubdivisionLevelIndicesGenerator:
         
         return next_level_data
     
-    def get_len_next_level_destiny_vertices(self):
-        
+    def get_len_next_level_destiny_vertices(
+        self
+    ):
         return self._count_next_vertices
-            
-    def get_next_level_center_vertex_index(self, polygon_index):
-        
-        next_polygon_map = self._next_polygons_map[polygon_index]
-        
+
+    def get_next_level_center_vertex_index(
+        self, polygon_index
+    ):
+        next_polygon_map =\
+            self._next_polygons_map[polygon_index]
+
         return next_polygon_map.get_center_vertex_index()
     
     def get_next_level_mid_points(self, polygon_index):
         
-        next_polygon_map = self._next_polygons_map[polygon_index]
+        next_polygon_map =\
+            self._next_polygons_map[polygon_index]
         
         return next_polygon_map.get_face_mid_points()
     
-    def get_next_level_polygons(self, polygon_index):
-        
-        next_polygon_map = self._next_polygons_map[polygon_index]
+    def get_next_level_polygons(
+        self, polygon_index
+    ):
+        next_polygon_map =\
+            self._next_polygons_map[polygon_index]
         
         return next_polygon_map.get_next_level_polygons()
     
@@ -79,7 +87,8 @@ class NextSubdivisionLevelIndicesGenerator:
         
         for i in range(self._len_current_polygons):
             
-            next_level_polygons = self.get_next_level_polygons(i)
+            next_level_polygons =\
+                self.get_next_level_polygons(i)
             
             len_next_level_polygons = len(next_level_polygons)
             
@@ -95,7 +104,8 @@ class NextSubdivisionLevelIndicesGenerator:
 
     def _get_vertices_data(self):
 
-        len_vertices = self._current_model_level.get_len_vertices()
+        len_vertices =\
+            self._current_model_level.get_len_vertices()
         
         self._count_current_vertices = len_vertices
 
@@ -121,7 +131,7 @@ class NextSubdivisionLevelIndicesGenerator:
         if is_debug:
             
             message = \
-                "\tNextSubdivisionLevelIndicesGenerator:\t" + \
+                "\tNextLevelIndicesGenerator:\t" + \
                 "_get_next_level_polygons"
             
             print(message)
@@ -144,10 +154,13 @@ class NextSubdivisionLevelIndicesGenerator:
 
             len_face = len(polygon)
 
-            polygon_edges = self._get_polygon_edges(len_face, polygon)
+            polygon_edges =\
+                self._get_polygon_edges(len_face, polygon)
 
             edge_mid_points = \
-                self._get_edges_mid_points(len_face, polygon_edges)
+                self._get_edges_mid_points(
+                    len_face, polygon_edges
+                )
             
             center_vertex = self._get_next_valid_vertex_index()
             
@@ -187,7 +200,8 @@ class NextSubdivisionLevelIndicesGenerator:
                 
                 AuxMapLevels.\
                     debug_edge(
-                        edge_index, last_vertex_index, next_vertex_index
+                        edge_index, last_vertex_index,
+                        next_vertex_index
                     )
 
             last_vertex_index = next_vertex_index
@@ -206,8 +220,9 @@ class NextSubdivisionLevelIndicesGenerator:
         return face_edges
     
     #   get the mid points of the edges
-    def _get_edges_mid_points(self, len_face, faces_edges):
-        
+    def _get_edges_mid_points(
+        self, len_face, faces_edges
+    ):
         is_debug = False
         
         faces_mid_points = []
@@ -220,7 +235,8 @@ class NextSubdivisionLevelIndicesGenerator:
                 
             edge = faces_edges[i]
             
-            mid_point_index = self._get_edge_mid_point_index(edge)
+            mid_point_index =\
+                self._get_edge_mid_point_index(edge)
             
             if is_debug:
                 
@@ -228,7 +244,8 @@ class NextSubdivisionLevelIndicesGenerator:
                 
                 str_mid_point_index = str(mid_point_index)
                 
-                message = "\t" + str_i + "\t:\t" + str_mid_point_index
+                message =\
+                    "\t" + str_i + "\t:\t" + str_mid_point_index
                 
                 print(message)
 
@@ -243,10 +260,7 @@ class NextSubdivisionLevelIndicesGenerator:
         [edge_0, edge_1] = edge
 
         vertex_0, vertex_1 = \
-            AuxMapLevels.\
-                get_sorted_int_pair(
-                    edge_0, edge_1
-                )
+            AuxMapLevels.get_sorted_int_pair(edge_0, edge_1)
 
         edge_root = self._edges[vertex_0]
 
@@ -255,7 +269,7 @@ class NextSubdivisionLevelIndicesGenerator:
         if is_root_none:
             
             return \
-                self._create_vertex_edge_mid_point(\
+                self._create_vertex_edge_mid_point(
                     vertex_0, vertex_1
                 )
 
@@ -273,10 +287,11 @@ class NextSubdivisionLevelIndicesGenerator:
                     )
 
     #           init a dictionary for the first vertex index 
-    #               and assign the second vertex index as the key
-    #                   for their midpoint index
-    def _create_vertex_edge_mid_point(self, vertex_0, vertex_1):
-        
+    #               and assign the second vertex index
+    #                   as the key for their midpoint index
+    def _create_vertex_edge_mid_point(
+        self, vertex_0, vertex_1
+    ):
         is_debug = False
 
         mid_point_index = self._get_next_valid_vertex_index()
@@ -297,8 +312,9 @@ class NextSubdivisionLevelIndicesGenerator:
     #           set the second vertex index as the key
     #               of first vertex index dictionary
     #                   for their midpoint index
-    def _create_edge_mid_point(self, edge_root, vertex_0, vertex_1):
-
+    def _create_edge_mid_point(
+        self, edge_root, vertex_0, vertex_1
+    ):
         is_debug = False
 
         mid_point_index = self._get_next_valid_vertex_index()

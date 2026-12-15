@@ -1,5 +1,5 @@
-from subdivision_levels_matching.project_subdivision_levels_and_blendshapes\
-    import ProjectSubdivisionLevelsAndBlendshapes
+from subdivision_levels_matching.projection\
+    import Projection
     
 import os
 
@@ -10,7 +10,7 @@ project_root = os.path.dirname(src_folder)
 print("subdivision_folder:\t" + project_root);
 
 project = \
-    ProjectSubdivisionLevelsAndBlendshapes(
+    Projection(
         project_root, blend_shapes_folder="Coverall"
     )
 

@@ -1,19 +1,9 @@
-from subdivision_levels_matching.aux_map_levels import AuxMapLevels
-
 class NextLevelPolygonGenerator:
 
     def __init__(
-        self, center_vertex_index, polygon_edges, face_mid_points,
-        is_debug = False
+        self, center_vertex_index, polygon_edges,
+        face_mid_points, is_debug = False
     ):
-        # if is_debug:
-            
-        #     str_center_vertex_index = str(center_vertex_index)
-            
-        #     message = "\t\tcenter vertex index:\t" + str_center_vertex_index
-            
-        #     print(message)
-
         self._center_vertex_index = center_vertex_index
 
         self._polygon_edges = polygon_edges
@@ -62,8 +52,9 @@ class NextLevelPolygonGenerator:
 
             self._next_level_polygons.append(quad)
     
-    def _set_quads_data(self, len_polygon_edges, is_debug):
-
+    def _set_quads_data(
+        self, len_polygon_edges, is_debug
+    ):
         for i in range(len_polygon_edges):
              
             polygon = self._next_level_polygons[i]
@@ -78,6 +69,7 @@ class NextLevelPolygonGenerator:
                 self._debug_quad(i, polygon)
                 
         if is_debug:
+
             print("\n")
 
     def _set_edge_data(self, edge_index, polygon):
@@ -90,14 +82,15 @@ class NextLevelPolygonGenerator:
 
         polygon[edge_index] = vertex_index_0
 
-    def _set_center_vertex_data(self, edge_index, polygon):
+    def _set_center_vertex_data(
+        self, edge_index, polygon
+    ):
             # set the center vertex index
 
         center_quad_index =\
               self._center_quads_indices[edge_index]
 
-        polygon[center_quad_index] =\
-              self._center_vertex_index
+        polygon[center_quad_index] = self._center_vertex_index
 
     def _set_mid_points_data(self, i, polygon):
             
@@ -115,8 +108,9 @@ class NextLevelPolygonGenerator:
 
             polygon[key] = mid_point
     
-    def _debug_quad(self, quad_index, vertices_indices):
-        
+    def _debug_quad(
+        self, quad_index, vertices_indices
+    ):
         # print("AuxMapLevels:\tdebug_quad")
 
         str_quad_index = str(quad_index)
