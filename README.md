@@ -2,7 +2,7 @@
 
 Python tools for ZBrush meshes with subdivision levels and blend shapes.
 
-A mesh sculpted in ZBrush, with its subdivision levels and blend shapes, can have a part of it removed without losing the blend shapes and the subdivision levels. The main tool brings the detail sculpted on the highest level, and the blend shapes, to the destination mesh, the part that was kept, with no need to sculpt it all again. It was born for the clothes of PANTHEON, a 3D avatar app published on Google Play, but it is not limited to clothes.
+A mesh sculpted in ZBrush, with its subdivision levels and blend shapes, can have a part of it removed without losing the blend shapes and the subdivision levels. The main tool brings the detail sculpted on the highest level, and the blend shapes, to the destination mesh, the part that was kept, with no need to sculpt it all again. It was born for the clothes of the 3D avatars of the [PANTHEON System](https://github.com/expn-pi/PANTHEON), which has an [app on Google Play](https://play.google.com/store/apps/details?id=com.arm_i.pantheon), but it is not limited to making clothes. The original mesh can be any model in OBJ, at two different subdivision levels, as long as the higher one was generated from the lower one by the subdivision method of the tested versions of ZBrush. Besides the highest level, the main tool brings to the destination mesh other meshes with the same vertex sequence as that level, such as the blend shapes.
 
 > **Status:** it works when the destination mesh is a subset of the original mesh. The UVs are lost and only quad meshes are accepted.
 
