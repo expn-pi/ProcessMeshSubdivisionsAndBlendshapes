@@ -10,10 +10,6 @@ from subdivision_levels_matching.next_level_polygon_generator \
 class NextLevelIndicesGenerator:
 
     def __init__(self, current_model_level):
-        
-        # initialize
-
-        self._current_model_level = current_model_level
 
         # vertex
 
@@ -21,14 +17,14 @@ class NextLevelIndicesGenerator:
         self._count_current_vertices = 0
         self._count_next_vertices = 0
 
-        self._get_vertices_data()
+        self._get_vertices_data(current_model_level)
 
         # faces
 
         self._len_current_polygons= 0
         self._current_polygons = []
 
-        self._get_polygons_data()
+        self._get_polygons_data(current_model_level)
 
         # edges
 
@@ -102,10 +98,10 @@ class NextLevelIndicesGenerator:
         
     # get vertices data
 
-    def _get_vertices_data(self):
+    def _get_vertices_data(self, current_model_level):
 
         len_vertices =\
-            self._current_model_level.get_len_vertices()
+            current_model_level.get_len_vertices()
         
         self._count_current_vertices = len_vertices
 
@@ -114,10 +110,10 @@ class NextLevelIndicesGenerator:
 
     # get faces data
 
-    def _get_polygons_data(self):
+    def _get_polygons_data(self, current_model_level):
 
         self._current_polygons = \
-            self._current_model_level.get_polygons()
+            current_model_level.get_polygons()
 
         self._len_current_polygons = len(self._current_polygons)
 

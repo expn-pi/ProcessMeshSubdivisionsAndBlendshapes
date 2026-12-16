@@ -111,8 +111,6 @@ class NextLevelPolygonGenerator:
     def _debug_quad(
         self, quad_index, vertices_indices
     ):
-        # print("AuxMapLevels:\tdebug_quad")
-
         str_quad_index = str(quad_index)
 
         message = "\t\tpolygon:\t" + str_quad_index + "\t-"

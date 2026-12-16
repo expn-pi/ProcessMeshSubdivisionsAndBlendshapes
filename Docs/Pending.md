@@ -1,6 +1,6 @@
 # Pending items
 
-Updated on 2026-12-15.
+Updated on 2026-12-16.
 
 ## Mesh formats
 
@@ -28,28 +28,32 @@ Very low priority. When the original has overlapping vertices and the destinatio
 
 When the input folder does not exist, the three tools stop without processing anything, but in different ways: the transform creates the folder and warns that it is empty (see `Transform.md`), the converter shows a message of its own and the projection shows Python's error. It remains to decide whether the converter and the projection should also create the folder and give the same warning.
 
+### 6. The author's line breaks and method splits
+
+In commit `3698356`, the author adjusted the line breaks and split some long methods. Those changes are still to be studied: to review them, to turn what they show into rules in the Code style section of `CLAUDE.md`, and to fix the other places in the code that have the same problems.
+
 ## Publication
 
 The steps to make the repository public, in this order.
 
-### 6. Images
+### 7. Images
 
 In the `Images/` folder, as PNG files with a white background, each under 1 MB:
 - the main image, with the original at the highest level, the cut at the first level and the cut at the highest level, already with the detail;
 - some blend shapes of the result, side by side, in a still image;
 - a diagram of ZBrush's numbering, with a subdivided quad and the order of the new vertices and faces.
 
-### 7. Class diagram drawn by the author
+### 8. Class diagram drawn by the author
 
 Drawn in Visual Paradigm and shown in the README before the Mermaid version, as in ThisIsLogic.
 
-### 8. README
+### 9. README
 
 - The tested versions and the conda command in the requirements.
 - The images and the `Images/` folder in the folder tree.
 - The link to PANTHEON on Google Play.
 - The description of the tools, which today appear only in the features list and in the instructions to run them, without saying what they are for.
 
-### 9. GitHub
+### 10. GitHub
 
 The description and the Topics in About, the main image as the Social preview and the repository pinned on the profile. Last, the visibility changed to public.

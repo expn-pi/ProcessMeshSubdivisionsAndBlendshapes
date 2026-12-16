@@ -4,7 +4,7 @@ from subdivision_levels_matching.\
     obj_data_manager import ObjDataManager
     
 from subdivision_levels_matching.\
-    destiny_projection import DestinyProjector
+    destiny_projector import DestinyProjector
     
 from subdivision_levels_matching.\
     vertices_map_extractor import VerticesMapExtractor
