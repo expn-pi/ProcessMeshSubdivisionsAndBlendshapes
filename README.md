@@ -42,7 +42,13 @@ The meshes can be kept in CMF, a binary format of the project, about 3 times sma
 
 ## Running
 
-Requirements: Python 3 with SciPy.
+Requirements: Python 3 with SciPy. The project was tested with Python 3.14 and SciPy 1.18.1, and with OBJ files exported from ZBrush 2021 and 2023.1.2.
+
+With conda, an environment with Python and SciPy can be created with the command below, where `<environment>` is the name of your choice:
+
+```
+conda create -n <environment> python=3.14 scipy
+```
 
 1. Clone the repository.
 2. Put in the `files/` folder, at the project root, as OBJ files, the original mesh at the first and at the highest subdivision levels, and the destination mesh at the first level.
