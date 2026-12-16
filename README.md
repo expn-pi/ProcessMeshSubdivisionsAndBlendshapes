@@ -87,27 +87,27 @@ classDiagram
         <<static>>
     }
 
-    ProjectSubdivisionLevelsAndBlendshapes --> ObjDataManager
-    ProjectSubdivisionLevelsAndBlendshapes --> MatchObjData
-    ProjectSubdivisionLevelsAndBlendshapes --> NextSubdivisionLevelIndicesGenerator
-    ProjectSubdivisionLevelsAndBlendshapes ..> SubdivisionLevelVerticesMapExtractor
-    ProjectSubdivisionLevelsAndBlendshapes ..> ProjectSubmeshToNextSubdivision
+    Projection --> ObjDataManager
+    Projection --> MatchObjData
+    Projection --> NextLevelIndicesGenerator
+    Projection ..> VerticesMapExtractor
+    Projection ..> DestinyProjector
 
     MatchObjData ..> ObjPolygonsMatching
     MatchObjData ..> ObjDataManager
 
-    NextSubdivisionLevelIndicesGenerator --> ObjDataManager
-    NextSubdivisionLevelIndicesGenerator --> NextLevelPolygonGenerator
-    NextSubdivisionLevelIndicesGenerator ..> AuxMapLevels
+    NextLevelIndicesGenerator ..> ObjDataManager
+    NextLevelIndicesGenerator --> NextLevelPolygonGenerator
+    NextLevelIndicesGenerator ..> AuxMapLevels
 
-    SubdivisionLevelVerticesMapExtractor --> NextSubdivisionLevelIndicesGenerator
-    SubdivisionLevelVerticesMapExtractor --> MatchObjData
+    VerticesMapExtractor --> NextLevelIndicesGenerator
+    VerticesMapExtractor --> MatchObjData
 
-    ProjectSubmeshToNextSubdivision ..> NextSubdivisionLevelIndicesGenerator
-    ProjectSubmeshToNextSubdivision ..> ObjDataManager
+    DestinyProjector ..> NextLevelIndicesGenerator
+    DestinyProjector ..> ObjDataManager
 
-    OBJFilesCompactor --> PathsManager
-    OBJFilesCompactor ..> ObjDataManager
+    ObjFilesCompactor --> PathsManager
+    ObjFilesCompactor ..> ObjDataManager
 
     ObjFilesTransformer --> PathsManager
     ObjFilesTransformer --> ObjVerticesTransformer
