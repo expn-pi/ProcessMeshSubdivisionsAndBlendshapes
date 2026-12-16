@@ -8,7 +8,7 @@ A mesh sculpted in ZBrush, with its subdivision levels and blend shapes, can hav
 
 ## How it works
 
-The projection takes three meshes: the original at the first subdivision level, the original at the highest level and the destination mesh at the first level. It returns the destination mesh at the highest level, with the detail of the original. With a blend shapes folder, it does the same for each of them.
+The projection takes three meshes: the original at the first subdivision level, the original at the highest level and the destination mesh at the first level. It returns the destination mesh at the highest level, with the detail of the original. With a blend shapes folder, it does the same for each of them. Here, the first level and the highest level are the two levels used, which do not have to be the first and the last levels of the model.
 
 The two meshes are matched only on the first level, by the positions of the vertices. From there up, the projection follows the order in which ZBrush numbers the vertices and the faces at each subdivision, with no need to search positions on the high levels, which may have millions of vertices.
 
