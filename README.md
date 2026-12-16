@@ -79,6 +79,10 @@ files/                          meshes, out of Git, except the example: the hamm
 
 ## Class diagram
 
+The diagram below is drawn in Visual Paradigm and kept up to date with the code, to make the project easier to understand.
+
+![Class diagram](images/ClassDiagram.png)
+
 How the classes connect. Solid arrows are associations (the class keeps the other in a field), and dashed arrows are dependencies (it only uses the other).
 
 ```mermaid
