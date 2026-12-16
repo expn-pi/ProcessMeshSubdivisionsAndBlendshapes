@@ -16,6 +16,8 @@ The destination mesh may have fewer faces, vertices in another order (for exampl
 
 The meshes can be kept in CMF, a binary format of the project, about 3 times smaller than OBJ and faster to read. A converter takes the meshes from one format to the other.
 
+The transform tool scales, rotates and moves meshes without changing the numbering of their vertices. Applied with the same values to the levels and the blend shapes of a mesh, it keeps them compatible, for example when changing the unit of measure.
+
 ### Example
 
 | | |
