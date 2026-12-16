@@ -40,7 +40,6 @@ The transform tool scales, rotates and moves meshes without changing the numberi
 ## Built with
 
 - Python, with SciPy to search the vertices by position
-- Meshes exported from ZBrush
 
 ## Running
 
@@ -57,6 +56,8 @@ conda create -n <environment> python=3.14 scipy
 3. For the blend shapes, put their OBJ files in `files/<folder>/Origin`. The results go to `files/<folder>/Destiny`, which is created if it does not exist.
 4. In `src/project_files_root.py`, set the file names, without the extension, and the name of the blend shapes folder.
 5. Run `src/project_files_root.py`.
+
+In ZBrush, each mesh is exported as OBJ at its current level: the original at the two levels, the destination mesh at the first level and each blend shape at the highest level. To bring the result back, the destination mesh is subdivided in ZBrush up to the highest level, and the generated OBJ is imported at that level. Each generated blend shape is imported into a new layer, in Record mode.
 
 To run the example that comes in `files/`, the hammer and its shaft, make `src/project_files_root.py` call `set_origin_subdivisions_files("Hammer_SD-01", "Hammer_SD-04")` and `run("HammerShaft_SD_1", "HammerShaft_SD_4")`, with no blend shapes folder. The result, `files/HammerShaft_SD_4.obj`, is the shaft at the fourth level, with the detail of the hammer.
 
