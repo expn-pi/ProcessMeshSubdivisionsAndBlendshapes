@@ -22,13 +22,17 @@ The UVs are lost in both formats and in the projection, and they matter. In ZBru
 
 Very low priority. When the original has overlapping vertices and the destination mesh keeps them apart, those of the first level go to the average of their positions at the highest level, and the two sides of the opening meet at those points. The vertices that the subdivision creates along the opening keep, each one, its own position. Each vertex should keep the position of its own vertex in the original. The deviation is half the distance between the two vertices at the highest level, and it is not bounded by the matching distance: in the `ToWeld` test mesh, each vertex moved about a sixth of an edge of the third level. Tests with real meshes are needed to know the size of the deviation. A possible way out is to take the map of the first level from the matched faces, and not only from the radius search. The priority is very low because the originals usually have no overlapping vertices.
 
+### 5. A single level
+
+The projection needs at least one level above the first. With a single level, as when bringing only the blend shapes to a destination mesh with no subdivision levels, it stops with Python's error: there is no level to generate, and the projector of the destination mesh is never created. The vertex map of the first level is already computed, and a possible way out is to use it directly in this case.
+
 ## Code
 
-### 5. Missing input folders
+### 6. Missing input folders
 
 When the input folder does not exist, the three tools stop without processing anything, but in different ways: the transform creates the folder and warns that it is empty (see `Transform.md`), the converter shows a message of its own and the projection shows Python's error. It remains to decide whether the converter and the projection should also create the folder and give the same warning.
 
-### 6. The author's line breaks and method splits
+### 7. The author's line breaks and method splits
 
 In commit `3698356`, the author adjusted the line breaks and split some long methods. Those changes are still to be studied: to review them, to turn what they show into rules in the Code style section of `CLAUDE.md`, and to fix the other places in the code that have the same problems.
 
@@ -36,23 +40,16 @@ In commit `3698356`, the author adjusted the line breaks and split some long met
 
 The steps to make the repository public, in this order.
 
-### 7. Images
+### 8. Images
 
-In the `Images/` folder, as PNG files with a white background, each under 1 MB:
+In the `images/` folder, as PNG files with a white background, each under 1 MB:
 - the main image, with the original at the highest level, the cut at the first level and the cut at the highest level, already with the detail;
 - some blend shapes of the result, side by side, in a still image;
 - a diagram of ZBrush's numbering, with a subdivided quad and the order of the new vertices and faces.
 
-### 8. Class diagram drawn by the author
-
-Drawn in Visual Paradigm and shown in the README before the Mermaid version, as in ThisIsLogic.
-
 ### 9. README
 
-- The tested versions and the conda command in the requirements.
-- The images and the `Images/` folder in the folder tree.
-- The link to PANTHEON on Google Play.
-- The description of the tools, which today appear only in the features list and in the instructions to run them, without saying what they are for.
+- The images and the `images/` folder in the folder tree.
 
 ### 10. GitHub
 
