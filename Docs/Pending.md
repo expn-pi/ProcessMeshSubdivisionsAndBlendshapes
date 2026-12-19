@@ -40,10 +40,6 @@ In commit `3698356`, the author adjusted the line breaks and split some long met
 
 The steps to make the repository public, in this order.
 
-### 8. README
-
-- The images and the `images/` folder in the folder tree.
-
-### 9. GitHub
+### 8. GitHub
 
 The description and the Topics in About, the 1280 × 640 version of the main image as the Social preview and the repository pinned on the profile. That version stays out of the repository, because it is uploaded in GitHub's settings. Last, the visibility changed to public.
