@@ -53,11 +53,11 @@ class ObjPolygonsMatching:
                 
                 polygon_index = polygons_intersections.pop()
                 
-                return (polygon_index, possible_polygon)
+                return polygon_index, possible_polygon
             
             else:
                 
-                return (-1, None)
+                return -1, None
         
     def _process_current_index(
         self, current_vertex_index, len_vertices,
@@ -118,11 +118,10 @@ class ObjPolygonsMatching:
             
             if is_valid:
                 
-                return (polygon_index, polygon_vertices)
+                return polygon_index, polygon_vertices
         
-        return (-1, None)
-        
-    
+        return -1, None
+
     def _get_polygons_indices_intersection(self, polygon_vertices_mapped):
         
         is_debug = False
