@@ -1,6 +1,6 @@
 # Pending items
 
-Updated on 2026-12-16.
+Updated on 2026-12-19.
 
 ## Mesh formats
 
@@ -40,17 +40,6 @@ In commit `3698356`, the author adjusted the line breaks and split some long met
 
 The steps to make the repository public, in this order.
 
-### 8. Images
+### 8. GitHub
 
-In the `images/` folder, as PNG files with a white background, each under 1 MB:
-- the main image, with the original at the highest level, the cut at the first level and the cut at the highest level, already with the detail;
-- some blend shapes of the result, side by side, in a still image;
-- a diagram of ZBrush's numbering, with a subdivided quad and the order of the new vertices and faces.
-
-### 9. README
-
-- The images and the `images/` folder in the folder tree.
-
-### 10. GitHub
-
-The description and the Topics in About, the main image as the Social preview and the repository pinned on the profile. Last, the visibility changed to public.
+The description and the Topics in About, the 1280 × 640 version of the main image as the Social preview and the repository pinned on the profile. That version stays out of the repository, because it is uploaded in GitHub's settings. Last, the visibility changed to public.
