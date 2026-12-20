@@ -1,6 +1,6 @@
 # Pending items
 
-Updated on 2026-12-19.
+Updated on 2026-12-20.
 
 ## Mesh formats
 
@@ -38,8 +38,16 @@ In commit `3698356`, the author adjusted the line breaks and split some long met
 
 ## Publication
 
-The steps to make the repository public, in this order.
+The steps to make the repository public and what comes right after it, in this order.
 
-### 8. GitHub
+### 8. Code review
 
-The description and the Topics in About, the 1280 × 640 version of the main image as the Social preview and the repository pinned on the profile. That version stays out of the repository, because it is uploaded in GitHub's settings. Last, the visibility changed to public.
+A general review of the code before it becomes public, to remove what looks careless: semicolons at the end of lines, extra spaces on blank lines and at the end of lines, lines longer than 72 characters, f-strings and commented-out code. It can be done together with item 7.
+
+### 9. Visibility
+
+The repository changed to public.
+
+### 10. After the publication
+
+The 1280 × 640 version of the main image as the Social preview, and the repository pinned on the profile. GitHub only accepts a Social preview image on a private repository that has already had one, so it can only go in after the publication. That image stays out of the repository, because it is uploaded in GitHub's settings.
