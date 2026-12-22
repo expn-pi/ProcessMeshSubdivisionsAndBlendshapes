@@ -31,15 +31,3 @@ The projection needs at least one level above the first. With a single level, as
 ### 6. Missing input folders
 
 When the input folder does not exist, the three tools stop without processing anything, but in different ways: the transform creates the folder and warns that it is empty (see `Transform.md`), the converter shows a message of its own and the projection shows Python's error. It remains to decide whether the converter and the projection should also create the folder and give the same warning.
-
-## Publication
-
-The steps to make the repository public and what comes right after it, in this order.
-
-### 7. Visibility
-
-The repository changed to public.
-
-### 8. After the publication
-
-The 1280 × 640 version of the main image as the Social preview, and the repository pinned on the profile. GitHub only accepts a Social preview image on a private repository that has already had one, so it can only go in after the publication. That image stays out of the repository, because it is uploaded in GitHub's settings.
