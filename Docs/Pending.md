@@ -1,6 +1,6 @@
 # Pending items
 
-Updated on 2026-12-20.
+Updated on 2026-12-22.
 
 ## Mesh formats
 
@@ -32,22 +32,14 @@ The projection needs at least one level above the first. With a single level, as
 
 When the input folder does not exist, the three tools stop without processing anything, but in different ways: the transform creates the folder and warns that it is empty (see `Transform.md`), the converter shows a message of its own and the projection shows Python's error. It remains to decide whether the converter and the projection should also create the folder and give the same warning.
 
-### 7. The author's line breaks and method splits
-
-In commit `3698356`, the author adjusted the line breaks and split some long methods. Those changes are still to be studied: to review them, to turn what they show into rules in the Code style section of `CLAUDE.md`, and to fix the other places in the code that have the same problems.
-
 ## Publication
 
 The steps to make the repository public and what comes right after it, in this order.
 
-### 8. Code review
-
-A general review of the code before it becomes public, to remove what looks careless: semicolons at the end of lines, extra spaces on blank lines and at the end of lines, lines longer than 72 characters, f-strings and commented-out code. It can be done together with item 7.
-
-### 9. Visibility
+### 7. Visibility
 
 The repository changed to public.
 
-### 10. After the publication
+### 8. After the publication
 
 The 1280 × 640 version of the main image as the Social preview, and the repository pinned on the profile. GitHub only accepts a Social preview image on a private repository that has already had one, so it can only go in after the publication. That image stays out of the repository, because it is uploaded in GitHub's settings.

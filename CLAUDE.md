@@ -92,35 +92,49 @@ Terms used in the conversations and in the documentation. In Portuguese, transla
 - `self.` on every member access; static members go through the class name.
 - No properties: getters and setters are methods (`get_vertices()`, `set_external_data()`).
 - Booleans start with `is`, negations included (`is_valid`, `is_not_none`).
-- Imports: one per line, as `from module import Name`, in blocks separated by blank lines. Within a block, the lines are in ascending order of length. An import too long for one line is broken with `\`, goes after the single-line ones and is followed by a blank line.
+- Blend shape is two words, as in the documentation of Unity and Maya, so identifiers use `blend_shapes`. Only the names of the repository and of the environment write `Blendshapes`.
+- Imports: one per line, always absolute. Standard library modules are imported whole (`import os`), and classes, from scipy or from the project, with `from module import Name`.
+  - The libraries come first and the project after them, with a blank line between the two. In each part, the imports are in ascending order of length, and the broken ones come after the single-line ones.
+  - The single-line imports stay together, unless the subject changes a lot; when in doubt, they stay together. Each broken import has a blank line before and after it.
+  - An import that passes the limit is broken like any other line: as many times as it needs to fit, following the order of its break points, each new line one level deeper. The first break is before `import` (`from package.module\`, then `import Name`). If it still does not fit, it is also broken after the package, and the import takes three lines. On the first line of a file, the first break is the one after the package (`from package.\`, then `module import Name`), because PyCharm's indicator of errors and warnings covers the end of that line.
 - Vertical code: it grows downward, not sideways.
   - No inline conditionals (one-line `if`, conditional expressions) or several statements per line.
-  - A blank line separates statements.
+  - A blank line separates statements. It also comes after the header of each block (such as `class`, `def`, `if`, `else` and `for`) and before `else` and `elif`. The author sometimes groups two or three closely related statements, or leaves out the blank line before an `else` where the code is clear without it. Those places stay as he left them, but new code follows the rule.
+  - The exception is a broken signature: no blank line comes after its `):`, which already separates the body.
+  - Two blank lines never come in a row, not even in the entry scripts. Between the imports and the class there is also a single one, although PEP 8 asks for two.
   - Conditions go into named booleans before the `if` (`is_valid = levels is not None`, then `if is_valid:`).
   - When an `if` returns and the other outcome is also a return, that return goes in an `else`, not after the `if`.
   - Object constructions, calls and members of other objects go into named temporaries before being used in another expression: an argument, an index or a concatenation. Simple literals, `self.` members, and module or class names may go directly.
 - Strings are joined with `+`; no f-strings.
+- Single quotes for codes (dictionary keys, file modes, `struct` formats and the tokens searched in the files, such as `'v '`), and double quotes for text.
 - File paths are built with `/`, which Windows also accepts, so that the project runs on any system. `os.path.join` was rejected: it would make the code confusing, with no gain to make up for it.
-- Few comments. Section comments group the methods by subject, with spaces after the `#` marking the level.
-- A method that prints debug messages starts with a local `is_debug = False`, and its `print` calls go inside `if is_debug:`, so that the messages of each method can be turned on alone.
+- Files are opened with `open()` and closed with `close()`. `with` was rejected.
+- Few comments. Section comments group the methods by subject and have a blank line before and after them. The spaces after the `#` mark the level: 1 on the first level and 3, 7 and 11 on the next ones, so that, from the second level on, the text starts at the Tab columns.
+- A method that prints debug messages starts with a local `is_debug = False`, and its `print` calls go inside `if is_debug:`, so that the messages of each method can be turned on alone. In `Projection`, the methods that show the progress of the slow steps keep `is_debug = True`.
+- Comments and the labels of debug messages start in lowercase. The labels are plain words or names from the code itself, such as those of methods, and never camelCase.
+- No commented-out code. The exception is the commented call in `compact_files.py`, kept as an example.
 - Follow this style in every detail when suggesting code; when in doubt, mirror the existing files.
 
 ### Line breaks
 
-- Lines have at most 72 characters, so that they fit the author's screen in PyCharm without scrolling sideways.
-- A line is broken only when it passes the limit. Then it is broken as early as possible, so that the last line stays whole: first after the `=` of an assignment, with `\`, then at each `.` of the access path, with `.\` at the end of the line, up to the called method. Only if the call still does not fit is it broken after the `(`.
+- Lines have at most 59 characters, so that they fit the author's screen in PyCharm without scrolling sideways.
+- The last line of a method's signature, the one that ends with `:`, has at most 56 characters, so that the three dots PyCharm shows when the method is folded still fit within the limit. A signature is broken only when it passes 56, and the lines of its parameters follow the limit of 59.
+- A line is broken only when it passes the limit. The limit comes first: the line is broken at as many points as it needs to fit. The points follow this order, used as early as possible, so that the last line stays whole:
+  1. after the `=` of an assignment, the `return` or the `in` of a `for`, with `\`;
+  2. at each `.` of the access path, with `.\` at the end of the line, up to the called method;
+  3. after the `(`, only if the call still does not fit.
+- The `\` comes right after the last character, with no space before it: `=\`, `+\`, `.\`.
 - Never break after `self.`: its members are local, and the gain would be tiny next to the cost in reading.
 - After a broken `(`, the arguments or parameters go on the next line, one level deeper, and the `)` closes on a line of its own, at the level where the call started; in a signature, the closing line is `):`. Inside the parentheses, the breaks need no `\`.
-- Arguments and parameters go grouped, as many as fit in each line, or one per line when that makes something complicated easier to read. The same goes for the parts of a broken string concatenation.
-- Keep the author's line breaks: never join lines he broke, even when the result would fit on one line.
+- Arguments and parameters go grouped, as many as fit in each line, or one per line when that makes something complicated easier to read. The same goes for the parts of a broken string concatenation. In a broken concatenation, the name of a method or of a class stays whole inside one string, so that a search finds it.
 - Markdown and text files (`CLAUDE.md`, `Docs/`, `README.md`): one line per paragraph or list item, never wrapped by hand.
 
 Example, from the code:
 
 ```python
-obj_destiny_last_level = \
-    project.\
-        get_projected_origin_data(self._obj_last_level)
+next_level_vertices_map =\
+    vertices_map_extractor.\
+        get_destiny_next_level_vertices_map()
 ```
 
 ## Author's environment

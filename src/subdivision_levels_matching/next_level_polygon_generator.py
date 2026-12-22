@@ -2,7 +2,7 @@ class NextLevelPolygonGenerator:
 
     def __init__(
         self, center_vertex_index, polygon_edges,
-        face_mid_points, is_debug = False
+        face_mid_points, is_debug=False
     ):
         self._center_vertex_index = center_vertex_index
 
@@ -21,27 +21,15 @@ class NextLevelPolygonGenerator:
                 {1: 1, 3: 2},
                 {0: 3, 2: 2}
             ]
-        
+
         len_polygon_edges = len(polygon_edges)
 
         self._init_quads(len_polygon_edges)
 
         self._set_quads_data(len_polygon_edges, is_debug)
-    
-    def get_center_vertex_index(self):
-        
-        return self._center_vertex_index
-    
-    def get_polygon_edges(self):
-        
-        return self._polygon_edges
-    
-    def get_face_mid_points(self):
-        
-        return self._face_mid_points
-    
+
     def get_next_level_polygons(self):
-        
+
         return self._next_level_polygons
 
     def _init_quads(self, len_polygon_edges):
@@ -51,23 +39,24 @@ class NextLevelPolygonGenerator:
             quad = [None] * len_polygon_edges
 
             self._next_level_polygons.append(quad)
-    
+
     def _set_quads_data(
         self, len_polygon_edges, is_debug
     ):
         for i in range(len_polygon_edges):
-             
+
             polygon = self._next_level_polygons[i]
-            
+
             self._set_edge_data(i, polygon)
 
             self._set_center_vertex_data(i, polygon)
 
             self._set_mid_points_data(i, polygon)
-        
+
             if is_debug:
+
                 self._debug_quad(i, polygon)
-                
+
         if is_debug:
 
             print("\n")
@@ -85,32 +74,32 @@ class NextLevelPolygonGenerator:
     def _set_center_vertex_data(
         self, edge_index, polygon
     ):
-            # set the center vertex index
+        # set the center vertex index
 
         center_quad_index =\
-              self._center_quads_indices[edge_index]
+            self._center_quads_indices[edge_index]
 
-        polygon[center_quad_index] = self._center_vertex_index
+        polygon[center_quad_index] =\
+            self._center_vertex_index
 
     def _set_mid_points_data(self, i, polygon):
-            
+
         # set the mid points
 
         mid_points_quad_dictionaries =\
             self._mid_points_quads_indices[i]
 
-        mid_points_quad_items = \
-              mid_points_quad_dictionaries.items()
+        mid_points_quad_items =\
+            mid_points_quad_dictionaries.items()
 
         for key, value in mid_points_quad_items:
 
             mid_point = self._face_mid_points[value]
 
             polygon[key] = mid_point
-    
-    def _debug_quad(
-        self, quad_index, vertices_indices
-    ):
+
+    def _debug_quad(self, quad_index, vertices_indices):
+
         str_quad_index = str(quad_index)
 
         message = "\t\tpolygon:\t" + str_quad_index + "\t-"
@@ -124,5 +113,5 @@ class NextLevelPolygonGenerator:
             str_vertex_index = str(vertex_index)
 
             message += "\t" + str_vertex_index
-        
+
         print(message)
