@@ -10,7 +10,7 @@ Starting point for Claude to work on this project. The details are in `Docs/`.
 - The first levels of the two meshes are matched by the positions of the vertices. From there up, the project follows the order in which ZBrush numbers the vertices and the faces at each subdivision, with no need to search positions.
 - It works only with quads, and it writes only the vertices and the faces: UVs, normals and materials are left out.
 - There are also a converter between OBJ and CMF, a compact binary format of this project, and a tool that scales, rotates and moves meshes without changing the numbering of their vertices, so that the levels and the blend shapes stay compatible.
-- This project's GitHub repository is being prepared to become public, following the steps in the Publication section of `Docs/Pending.md`. It keeps only what is essential: the code, the documentation, the license and an example to run. The other meshes stay out of Git, in `files/`, at the project root, where the code looks for them.
+- This project's GitHub repository is public, and only collaborators can open pull requests. It keeps only what is essential: the code, the documentation, the license and an example to run. The other meshes stay out of Git, in `files/`, at the project root, where the code looks for them.
 
 ## Glossary
 
@@ -184,4 +184,4 @@ For the classes in each folder, read the code.
 - The documentation records what is being done and why; it is not a diary. Tests and results go in only as far as they help to understand the task.
 - What the code shows (class roles, members, call order) is described neither here nor in `Docs/`: read the code.
 - When a decision changes, rewrite or remove the text it replaces instead of adding to it.
-- The repository will become public: keep personal matters out of this file and `Docs/`.
+- The repository is public: keep personal matters out of this file, `Docs/`, the commit messages and the pull requests.
